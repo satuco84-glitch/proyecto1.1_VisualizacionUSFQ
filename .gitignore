@@ -1,0 +1,25 @@
+# Quarto
+.quarto/
+_site/
+
+# Jupyter & Python
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+venv/
+.env
+
+# Datos pesados (Opcional: puedes comentarlos si deseas subirlos a GitHub)
+# Se ignoran para mantener el repo ligero, ya que el sitio web vive en /docs
+*.csv
+*.xlsx
+*.sqlite
+
+# Sistema
+.DS_Store
+Thumbs.db

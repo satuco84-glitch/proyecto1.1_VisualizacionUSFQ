@@ -1,0 +1,11 @@
+------------------------------
+Total filas resultados_similitud_llm.csv: 39567
+Total Match Confiable: 24804
+Mejor match por NCO (unico): 18797
+Resultado Formal (Con el que se calculan los KPIs): 15421
+------------------------------
+Alto Cambio (>=10%): 3079
+Bajo Cambio (<10%): 12342
+Suma KPI: 15421
+------------------------------
+Diferencia (NCOs con match pero NO formales): 3376

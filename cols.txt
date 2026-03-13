@@ -1,0 +1,15 @@
+Codigo_Proceso
+Entidad_Procesos_Todos
+Objeto_Procesos_Todos
+Estado_Procesos_Todos
+Codigo_NCO
+Entidad_Necesidades
+Descripcion_Necesidad
+Estado_Necesidad
+Estado_Coincidencia
+Porcentaje_Similaridad
+Index_En_NCO
+Ciudad
+Provincia
+URL_Procesos_Todos
+URL_Necesidades_Contratacion

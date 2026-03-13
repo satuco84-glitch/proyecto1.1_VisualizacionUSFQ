@@ -1,0 +1,716 @@
+
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'UA-117851677-1');
+        
+
+
+
+
+
+
+
+
+
+
+			var arregloEstados = new Array();
+		arregloEstados[0] = new Array('7116','375','Audiencia de Preguntas y Aclaraciones','0');
+		arregloEstados[1] = new Array('4600','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[2] = new Array('4285','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[3] = new Array('4601','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[4] = new Array('4284','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[5] = new Array('7115','375','Audiencia de Preguntas y Aclaraciones','0');
+		arregloEstados[6] = new Array('4602','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[7] = new Array('4286','382','Preguntas, Respuestas y Aclaraciones','0');
+		arregloEstados[8] = new Array('4246','4416','Re-Selección Proveedor','5');
+		arregloEstados[9] = new Array('7116','384','En Curso','5');
+		arregloEstados[10] = new Array('7115','384','En Curso','5');
+		arregloEstados[11] = new Array('4506','53022','Socialización, Preguntas, Respuestas y Aclaraciones','9');
+		arregloEstados[12] = new Array('54058','476','Finalizada','10');
+		arregloEstados[13] = new Array('7115','426','Por Adjudicar','10');
+		arregloEstados[14] = new Array('4506','53023','Adhesión','10');
+		arregloEstados[15] = new Array('7116','426','Por Adjudicar','10');
+		arregloEstados[16] = new Array('4600','541','Entrega de Propuesta','10');
+		arregloEstados[17] = new Array('4601','541','Entrega de Propuesta','10');
+		arregloEstados[18] = new Array('4602','541','Entrega de Propuesta','10');
+		arregloEstados[19] = new Array('4505','382','Preguntas, Respuestas y Aclaraciones','10');
+		arregloEstados[20] = new Array('4217','382','Preguntas, Respuestas y Aclaraciones','10');
+		arregloEstados[21] = new Array('4285','541','Entrega de Propuesta','10');
+		arregloEstados[22] = new Array('4286','541','Entrega de Propuesta','10');
+		arregloEstados[23] = new Array('4506','375','Audiencia de Preguntas y Aclaraciones','10');
+		arregloEstados[24] = new Array('4284','541','Entrega de Propuesta','10');
+		arregloEstados[25] = new Array('4216','382','Preguntas, Respuestas y Aclaraciones','10');
+		arregloEstados[26] = new Array('4506','53024','Verificación de cumplimiento y convalidación','11');
+		arregloEstados[27] = new Array('4245','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[28] = new Array('4246','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[29] = new Array('4501','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[30] = new Array('7116','383','Adjudicada','15');
+		arregloEstados[31] = new Array('7115','383','Adjudicada','15');
+		arregloEstados[32] = new Array('4503','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[33] = new Array('7113','541','Entrega de Propuesta','15');
+		arregloEstados[34] = new Array('7113','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[35] = new Array('4506','699','Entrega de Propuestas','15');
+		arregloEstados[36] = new Array('4504','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[37] = new Array('386','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[38] = new Array('387','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[39] = new Array('451','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[40] = new Array('4213','382','Preguntas, Respuestas y Aclaraciones','15');
+		arregloEstados[41] = new Array('4505','374','Solicitud de Registro de Productos y Caract.','16');
+		arregloEstados[42] = new Array('4505','376','Creación de Productos y Características','17');
+		arregloEstados[43] = new Array('386','381','Calificación de Participantes','20');
+		arregloEstados[44] = new Array('7116','542','Cancelado','20');
+		arregloEstados[45] = new Array('4505','541','Entrega de Propuesta','20');
+		arregloEstados[46] = new Array('387','384','En Curso','20');
+		arregloEstados[47] = new Array('4216','541','Entrega de Propuesta','20');
+		arregloEstados[48] = new Array('4213','541','Entrega de Propuesta','20');
+		arregloEstados[49] = new Array('4245','384','En Curso','20');
+		arregloEstados[50] = new Array('4213','4214','Apertura de ofertas','20');
+		arregloEstados[51] = new Array('4209','382','Preguntas, Respuestas y Aclaraciones','20');
+		arregloEstados[52] = new Array('4283','382','Preguntas, Respuestas y Aclaraciones','20');
+		arregloEstados[53] = new Array('4205','382','Preguntas, Respuestas y Aclaraciones','20');
+		arregloEstados[54] = new Array('4284','4214','Apertura de ofertas','20');
+		arregloEstados[55] = new Array('4246','384','En Curso','20');
+		arregloEstados[56] = new Array('4600','4214','Apertura de ofertas','20');
+		arregloEstados[57] = new Array('4246','493','Selección de Proveedor','20');
+		arregloEstados[58] = new Array('4601','4214','Apertura de ofertas','20');
+		arregloEstados[59] = new Array('4501','384','En Curso','20');
+		arregloEstados[60] = new Array('7115','542','Cancelado','20');
+		arregloEstados[61] = new Array('4506','4214','Apertura de ofertas','20');
+		arregloEstados[62] = new Array('4286','4214','Apertura de ofertas','20');
+		arregloEstados[63] = new Array('4207','382','Preguntas, Respuestas y Aclaraciones','20');
+		arregloEstados[64] = new Array('4602','4214','Apertura de ofertas','20');
+		arregloEstados[65] = new Array('4503','384','En Curso','20');
+		arregloEstados[66] = new Array('4504','381','Calificación de Participantes','20');
+		arregloEstados[67] = new Array('4285','4214','Apertura de ofertas','20');
+		arregloEstados[68] = new Array('4217','541','Entrega de Propuesta','20');
+		arregloEstados[69] = new Array('4501','381','Calificación de Participantes','25');
+		arregloEstados[70] = new Array('4209','545','Entrega de Oferta','25');
+		arregloEstados[71] = new Array('7113','426','Por Adjudicar','25');
+		arregloEstados[72] = new Array('4217','4214','Apertura de ofertas','25');
+		arregloEstados[73] = new Array('4506','370','Revisión de Documentos','25');
+		arregloEstados[74] = new Array('4504','475','Oferta Inicial','25');
+		arregloEstados[75] = new Array('4505','370','Revisión de Documentos','25');
+		arregloEstados[76] = new Array('7116','418','Desierta','25');
+		arregloEstados[77] = new Array('4245','381','Calificación de Participantes','25');
+		arregloEstados[78] = new Array('387','381','Calificación de Participantes','25');
+		arregloEstados[79] = new Array('386','475','Oferta Inicial','25');
+		arregloEstados[80] = new Array('4207','541','Entrega de Propuesta','25');
+		arregloEstados[81] = new Array('4503','381','Calificación de Participantes','25');
+		arregloEstados[82] = new Array('4246','381','Calificación de Participantes','25');
+		arregloEstados[83] = new Array('4205','541','Entrega de Propuesta','25');
+		arregloEstados[84] = new Array('4213','381','Calificación de Participantes','25');
+		arregloEstados[85] = new Array('7115','418','Desierta','25');
+		arregloEstados[86] = new Array('4246','4333','Aceptación Proveedor','25');
+		arregloEstados[87] = new Array('4504','499','Negociación','27');
+		arregloEstados[88] = new Array('386','499','Negociación','27');
+		arregloEstados[89] = new Array('4506','371','Presentación de Muestras','30');
+		arregloEstados[90] = new Array('4209','418','Desierta','30');
+		arregloEstados[91] = new Array('4283','541','Entrega de Propuesta','30');
+		arregloEstados[92] = new Array('4286','698','Convalidacion de Errores','30');
+		arregloEstados[93] = new Array('7116','476','Finalizada','30');
+		arregloEstados[94] = new Array('4216','381','Calificación de Participantes','30');
+		arregloEstados[95] = new Array('4505','4214','Apertura de ofertas','30');
+		arregloEstados[96] = new Array('7113','383','Adjudicada','30');
+		arregloEstados[97] = new Array('386','417','Puja','30');
+		arregloEstados[98] = new Array('4207','418','Desierta','30');
+		arregloEstados[99] = new Array('4285','698','Convalidacion de Errores','30');
+		arregloEstados[100] = new Array('4217','381','Calificación de Participantes','30');
+		arregloEstados[101] = new Array('4205','418','Desierta','30');
+		arregloEstados[102] = new Array('7115','476','Finalizada','30');
+		arregloEstados[103] = new Array('4284','698','Convalidacion de Errores','30');
+		arregloEstados[104] = new Array('4213','4215','Esperar Acuerdo','30');
+		arregloEstados[105] = new Array('4504','417','Puja','30');
+		arregloEstados[106] = new Array('386','730','Reprogramación Puja','32');
+		arregloEstados[107] = new Array('4207','381','Calificación de Participantes','35');
+		arregloEstados[108] = new Array('4245','426','Por Adjudicar','35');
+		arregloEstados[109] = new Array('4216','4215','Esperar Acuerdo','35');
+		arregloEstados[110] = new Array('4503','426','Por Adjudicar','35');
+		arregloEstados[111] = new Array('4504','426','Por Adjudicar','35');
+		arregloEstados[112] = new Array('4506','381','Calificación de Participantes','35');
+		arregloEstados[113] = new Array('4205','381','Calificación de Participantes','35');
+		arregloEstados[114] = new Array('4217','4215','Esperar Acuerdo','35');
+		arregloEstados[115] = new Array('7115','543','Suspendido','35');
+		arregloEstados[116] = new Array('7116','543','Suspendido','35');
+		arregloEstados[117] = new Array('4209','381','Calificación de Participantes','35');
+		arregloEstados[118] = new Array('4501','426','Por Adjudicar','35');
+		arregloEstados[119] = new Array('4246','426','Por Adjudicar','35');
+		arregloEstados[120] = new Array('386','426','Por Adjudicar','35');
+		arregloEstados[121] = new Array('387','426','Por Adjudicar','35');
+		arregloEstados[122] = new Array('451','426','Por Adjudicar','35');
+		arregloEstados[123] = new Array('4213','426','Por Adjudicar','35');
+		arregloEstados[124] = new Array('4505','371','Presentación de Muestras','35');
+		arregloEstados[125] = new Array('386','698','Convalidacion de Errores','37');
+		arregloEstados[126] = new Array('4504','698','Convalidacion de Errores','37');
+		arregloEstados[127] = new Array('7103','4214','Apertura de ofertas','40');
+		arregloEstados[128] = new Array('4216','426','Por Adjudicar','40');
+		arregloEstados[129] = new Array('4217','426','Por Adjudicar','40');
+		arregloEstados[130] = new Array('4285','381','Calificación de Participantes','40');
+		arregloEstados[131] = new Array('4503','383','Adjudicada','40');
+		arregloEstados[132] = new Array('7104','476','Finalizada','40');
+		arregloEstados[133] = new Array('7104','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[134] = new Array('7104','541','Entrega de Propuesta','40');
+		arregloEstados[135] = new Array('7104','426','Por Adjudicar','40');
+		arregloEstados[136] = new Array('7104','383','Adjudicada','40');
+		arregloEstados[137] = new Array('7105','541','Entrega de Propuesta','40');
+		arregloEstados[138] = new Array('7105','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[139] = new Array('7114','476','Finalizada','40');
+		arregloEstados[140] = new Array('7114','418','Desierta','40');
+		arregloEstados[141] = new Array('7114','542','Cancelado','40');
+		arregloEstados[142] = new Array('386','383','Adjudicada','40');
+		arregloEstados[143] = new Array('387','383','Adjudicada','40');
+		arregloEstados[144] = new Array('451','383','Adjudicada','40');
+		arregloEstados[145] = new Array('4205','4206','Publicar resultado','40');
+		arregloEstados[146] = new Array('4209','4210','Publicar preseleccionados','40');
+		arregloEstados[147] = new Array('4213','418','Desierta','40');
+		arregloEstados[148] = new Array('4245','383','Adjudicada','40');
+		arregloEstados[149] = new Array('4246','383','Adjudicada','40');
+		arregloEstados[150] = new Array('4207','4206','Publicar resultado','40');
+		arregloEstados[151] = new Array('4284','381','Calificación de Participantes','40');
+		arregloEstados[152] = new Array('4501','383','Adjudicada','40');
+		arregloEstados[153] = new Array('4283','4214','Apertura de ofertas','40');
+		arregloEstados[154] = new Array('4286','381','Calificación de Participantes','40');
+		arregloEstados[155] = new Array('4600','381','Calificación de Participantes','40');
+		arregloEstados[156] = new Array('4601','381','Calificación de Participantes','40');
+		arregloEstados[157] = new Array('4602','381','Calificación de Participantes','40');
+		arregloEstados[158] = new Array('4505','372','Calificación Final','40');
+		arregloEstados[159] = new Array('4504','383','Adjudicada','40');
+		arregloEstados[160] = new Array('4506','426','Por Adjudicar','40');
+		arregloEstados[161] = new Array('7100','541','Entrega de Propuesta','40');
+		arregloEstados[162] = new Array('7100','476','Finalizada','40');
+		arregloEstados[163] = new Array('7100','542','Cancelado','40');
+		arregloEstados[164] = new Array('7100','418','Desierta','40');
+		arregloEstados[165] = new Array('7100','383','Adjudicada','40');
+		arregloEstados[166] = new Array('7100','426','Por Adjudicar','40');
+		arregloEstados[167] = new Array('7101','541','Entrega de Propuesta','40');
+		arregloEstados[168] = new Array('7101','426','Por Adjudicar','40');
+		arregloEstados[169] = new Array('7101','383','Adjudicada','40');
+		arregloEstados[170] = new Array('7101','418','Desierta','40');
+		arregloEstados[171] = new Array('7101','542','Cancelado','40');
+		arregloEstados[172] = new Array('7101','476','Finalizada','40');
+		arregloEstados[173] = new Array('7102','426','Por Adjudicar','40');
+		arregloEstados[174] = new Array('7102','383','Adjudicada','40');
+		arregloEstados[175] = new Array('7102','418','Desierta','40');
+		arregloEstados[176] = new Array('7102','542','Cancelado','40');
+		arregloEstados[177] = new Array('7102','476','Finalizada','40');
+		arregloEstados[178] = new Array('7102','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[179] = new Array('7102','541','Entrega de Propuesta','40');
+		arregloEstados[180] = new Array('7103','476','Finalizada','40');
+		arregloEstados[181] = new Array('7103','542','Cancelado','40');
+		arregloEstados[182] = new Array('7103','418','Desierta','40');
+		arregloEstados[183] = new Array('7103','383','Adjudicada','40');
+		arregloEstados[184] = new Array('7103','426','Por Adjudicar','40');
+		arregloEstados[185] = new Array('7103','541','Entrega de Propuesta','40');
+		arregloEstados[186] = new Array('7104','418','Desierta','40');
+		arregloEstados[187] = new Array('7104','542','Cancelado','40');
+		arregloEstados[188] = new Array('7105','418','Desierta','40');
+		arregloEstados[189] = new Array('7105','542','Cancelado','40');
+		arregloEstados[190] = new Array('7105','476','Finalizada','40');
+		arregloEstados[191] = new Array('7105','383','Adjudicada','40');
+		arregloEstados[192] = new Array('7105','426','Por Adjudicar','40');
+		arregloEstados[193] = new Array('7106','541','Entrega de Propuesta','40');
+		arregloEstados[194] = new Array('7106','426','Por Adjudicar','40');
+		arregloEstados[195] = new Array('7106','383','Adjudicada','40');
+		arregloEstados[196] = new Array('7106','418','Desierta','40');
+		arregloEstados[197] = new Array('7106','542','Cancelado','40');
+		arregloEstados[198] = new Array('7106','476','Finalizada','40');
+		arregloEstados[199] = new Array('7107','476','Finalizada','40');
+		arregloEstados[200] = new Array('7107','542','Cancelado','40');
+		arregloEstados[201] = new Array('7107','418','Desierta','40');
+		arregloEstados[202] = new Array('7106','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[203] = new Array('7107','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[204] = new Array('7107','541','Entrega de Propuesta','40');
+		arregloEstados[205] = new Array('7107','426','Por Adjudicar','40');
+		arregloEstados[206] = new Array('7107','383','Adjudicada','40');
+		arregloEstados[207] = new Array('7108','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[208] = new Array('7108','541','Entrega de Propuesta','40');
+		arregloEstados[209] = new Array('7108','426','Por Adjudicar','40');
+		arregloEstados[210] = new Array('7108','383','Adjudicada','40');
+		arregloEstados[211] = new Array('7108','418','Desierta','40');
+		arregloEstados[212] = new Array('7108','542','Cancelado','40');
+		arregloEstados[213] = new Array('7108','476','Finalizada','40');
+		arregloEstados[214] = new Array('7109','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[215] = new Array('7109','541','Entrega de Propuesta','40');
+		arregloEstados[216] = new Array('7109','418','Desierta','40');
+		arregloEstados[217] = new Array('7109','542','Cancelado','40');
+		arregloEstados[218] = new Array('7109','476','Finalizada','40');
+		arregloEstados[219] = new Array('7109','426','Por Adjudicar','40');
+		arregloEstados[220] = new Array('7109','383','Adjudicada','40');
+		arregloEstados[221] = new Array('7110','426','Por Adjudicar','40');
+		arregloEstados[222] = new Array('7110','383','Adjudicada','40');
+		arregloEstados[223] = new Array('7110','476','Finalizada','40');
+		arregloEstados[224] = new Array('7110','542','Cancelado','40');
+		arregloEstados[225] = new Array('7110','418','Desierta','40');
+		arregloEstados[226] = new Array('7111','542','Cancelado','40');
+		arregloEstados[227] = new Array('7111','418','Desierta','40');
+		arregloEstados[228] = new Array('7111','383','Adjudicada','40');
+		arregloEstados[229] = new Array('7111','426','Por Adjudicar','40');
+		arregloEstados[230] = new Array('7111','476','Finalizada','40');
+		arregloEstados[231] = new Array('7112','542','Cancelado','40');
+		arregloEstados[232] = new Array('7112','418','Desierta','40');
+		arregloEstados[233] = new Array('7112','476','Finalizada','40');
+		arregloEstados[234] = new Array('7112','383','Adjudicada','40');
+		arregloEstados[235] = new Array('7112','426','Por Adjudicar','40');
+		arregloEstados[236] = new Array('7112','541','Entrega de Propuesta','40');
+		arregloEstados[237] = new Array('7112','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[238] = new Array('7113','476','Finalizada','40');
+		arregloEstados[239] = new Array('7113','542','Cancelado','40');
+		arregloEstados[240] = new Array('7113','418','Desierta','40');
+		arregloEstados[241] = new Array('7114','383','Adjudicada','40');
+		arregloEstados[242] = new Array('7114','426','Por Adjudicar','40');
+		arregloEstados[243] = new Array('4603','476','Finalizada','40');
+		arregloEstados[244] = new Array('4603','542','Cancelado','40');
+		arregloEstados[245] = new Array('4603','418','Desierta','40');
+		arregloEstados[246] = new Array('4603','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[247] = new Array('4603','541','Entrega de Propuesta','40');
+		arregloEstados[248] = new Array('4603','426','Por Adjudicar','40');
+		arregloEstados[249] = new Array('4603','383','Adjudicada','40');
+		arregloEstados[250] = new Array('7102','4214','Apertura de ofertas','40');
+		arregloEstados[251] = new Array('7107','4214','Apertura de ofertas','40');
+		arregloEstados[252] = new Array('7111','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[253] = new Array('7110','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[254] = new Array('7100','4214','Apertura de ofertas','40');
+		arregloEstados[255] = new Array('7101','4214','Apertura de ofertas','40');
+		arregloEstados[256] = new Array('7114','384','En Curso','40');
+		arregloEstados[257] = new Array('7112','4214','Apertura de ofertas','40');
+		arregloEstados[258] = new Array('7110','384','En Curso','40');
+		arregloEstados[259] = new Array('7104','381','Calificación de Participantes','40');
+		arregloEstados[260] = new Array('7105','5011','Adjudicado - Registro de Contratos','40');
+		arregloEstados[261] = new Array('7106','5011','Adjudicado - Registro de Contratos','40');
+		arregloEstados[262] = new Array('7103','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[263] = new Array('7104','4214','Apertura de ofertas','40');
+		arregloEstados[264] = new Array('7101','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[265] = new Array('7100','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[266] = new Array('7114','375','Audiencia de Preguntas y Aclaraciones','40');
+		arregloEstados[267] = new Array('7105','381','Calificación de Participantes','41');
+		arregloEstados[268] = new Array('7104','5011','Adjudicado - Registro de Contratos','41');
+		arregloEstados[269] = new Array('7103','381','Calificación de Participantes','41');
+		arregloEstados[270] = new Array('7112','381','Calificación de Participantes','41');
+		arregloEstados[271] = new Array('7101','381','Calificación de Participantes','41');
+		arregloEstados[272] = new Array('7100','381','Calificación de Participantes','41');
+		arregloEstados[273] = new Array('7107','381','Calificación de Participantes','41');
+		arregloEstados[274] = new Array('7103','5011','Adjudicado - Registro de Contratos','42');
+		arregloEstados[275] = new Array('7106','381','Calificación de Participantes','42');
+		arregloEstados[276] = new Array('7100','5011','Adjudicado - Registro de Contratos','42');
+		arregloEstados[277] = new Array('7104','5012','Ejecución de Contrato','42');
+		arregloEstados[278] = new Array('7105','5012','Ejecución de Contrato','42');
+		arregloEstados[279] = new Array('7112','5011','Adjudicado - Registro de Contratos','42');
+		arregloEstados[280] = new Array('7107','5011','Adjudicado - Registro de Contratos','42');
+		arregloEstados[281] = new Array('7101','5011','Adjudicado - Registro de Contratos','42');
+		arregloEstados[282] = new Array('4506','542','Cancelado','42');
+		arregloEstados[283] = new Array('7102','381','Calificación de Participantes','43');
+		arregloEstados[284] = new Array('7101','5012','Ejecución de Contrato','43');
+		arregloEstados[285] = new Array('7100','5012','Ejecución de Contrato','43');
+		arregloEstados[286] = new Array('7112','5012','Ejecución de Contrato','43');
+		arregloEstados[287] = new Array('7106','5012','Ejecución de Contrato','43');
+		arregloEstados[288] = new Array('7107','5012','Ejecución de Contrato','43');
+		arregloEstados[289] = new Array('4284','4228','Publicación de Resultados Finale','45');
+		arregloEstados[290] = new Array('7108','4214','Apertura de ofertas','45');
+		arregloEstados[291] = new Array('7103','5012','Ejecución de Contrato','45');
+		arregloEstados[292] = new Array('7104','5013','En Recepción','45');
+		arregloEstados[293] = new Array('7100','5013','En Recepción','45');
+		arregloEstados[294] = new Array('7105','4214','Apertura de ofertas','45');
+		arregloEstados[295] = new Array('7101','5013','En Recepción','45');
+		arregloEstados[296] = new Array('7111','384','En Curso','45');
+		arregloEstados[297] = new Array('7106','4214','Apertura de ofertas','45');
+		arregloEstados[298] = new Array('386','418','Desierta','45');
+		arregloEstados[299] = new Array('4216','418','Desierta','45');
+		arregloEstados[300] = new Array('7102','5011','Adjudicado - Registro de Contratos','45');
+		arregloEstados[301] = new Array('7110','543','Suspendido','45');
+		arregloEstados[302] = new Array('387','418','Desierta','45');
+		arregloEstados[303] = new Array('4503','418','Desierta','45');
+		arregloEstados[304] = new Array('7114','543','Suspendido','45');
+		arregloEstados[305] = new Array('4217','418','Desierta','45');
+		arregloEstados[306] = new Array('4285','4228','Publicación de Resultados Finale','45');
+		arregloEstados[307] = new Array('7107','5013','En Recepción','45');
+		arregloEstados[308] = new Array('4506','383','Adjudicada','45');
+		arregloEstados[309] = new Array('451','418','Desierta','45');
+		arregloEstados[310] = new Array('4205','476','Finalizada','45');
+		arregloEstados[311] = new Array('4209','476','Finalizada','45');
+		arregloEstados[312] = new Array('4501','418','Desierta','45');
+		arregloEstados[313] = new Array('7112','5013','En Recepción','45');
+		arregloEstados[314] = new Array('4286','4228','Publicación de Resultados Finale','45');
+		arregloEstados[315] = new Array('4213','383','Adjudicada','45');
+		arregloEstados[316] = new Array('4245','418','Desierta','45');
+		arregloEstados[317] = new Array('7109','5011','Adjudicado - Registro de Contratos','45');
+		arregloEstados[318] = new Array('4504','418','Desierta','45');
+		arregloEstados[319] = new Array('4246','418','Desierta','45');
+		arregloEstados[320] = new Array('4207','476','Finalizada','45');
+		arregloEstados[321] = new Array('386','542','Cancelado','47');
+		arregloEstados[322] = new Array('4504','542','Cancelado','47');
+		arregloEstados[323] = new Array('4506','476','Finalizada','50');
+		arregloEstados[324] = new Array('7107','385','Terminado Unilateralmente','50');
+		arregloEstados[325] = new Array('7112','385','Terminado Unilateralmente','50');
+		arregloEstados[326] = new Array('7109','5012','Ejecución de Contrato','50');
+		arregloEstados[327] = new Array('7108','381','Calificación de Participantes','50');
+		arregloEstados[328] = new Array('7104','385','Terminado Unilateralmente','50');
+		arregloEstados[329] = new Array('7105','5013','En Recepción','50');
+		arregloEstados[330] = new Array('7106','5013','En Recepción','50');
+		arregloEstados[331] = new Array('4503','476','Finalizada','50');
+		arregloEstados[332] = new Array('4285','4215','Esperar Acuerdo','50');
+		arregloEstados[333] = new Array('4217','383','Adjudicada','50');
+		arregloEstados[334] = new Array('7111','543','Suspendido','50');
+		arregloEstados[335] = new Array('4216','383','Adjudicada','50');
+		arregloEstados[336] = new Array('4213','476','Finalizada','50');
+		arregloEstados[337] = new Array('4284','4215','Esperar Acuerdo','50');
+		arregloEstados[338] = new Array('7102','5012','Ejecución de Contrato','50');
+		arregloEstados[339] = new Array('4246','476','Finalizada','50');
+		arregloEstados[340] = new Array('4283','698','Convalidacion de Errores','50');
+		arregloEstados[341] = new Array('4245','476','Finalizada','50');
+		arregloEstados[342] = new Array('4286','4215','Esperar Acuerdo','50');
+		arregloEstados[343] = new Array('4501','476','Finalizada','50');
+		arregloEstados[344] = new Array('4600','4215','Esperar Acuerdo','50');
+		arregloEstados[345] = new Array('4601','4215','Esperar Acuerdo','50');
+		arregloEstados[346] = new Array('451','476','Finalizada','50');
+		arregloEstados[347] = new Array('4602','4215','Esperar Acuerdo','50');
+		arregloEstados[348] = new Array('387','476','Finalizada','50');
+		arregloEstados[349] = new Array('386','476','Finalizada','50');
+		arregloEstados[350] = new Array('4286','385','Terminado Unilateralmente','50');
+		arregloEstados[351] = new Array('4245','385','Terminado Unilateralmente','50');
+		arregloEstados[352] = new Array('4503','385','Terminado Unilateralmente','50');
+		arregloEstados[353] = new Array('387','385','Terminado Unilateralmente','50');
+		arregloEstados[354] = new Array('4285','385','Terminado Unilateralmente','50');
+		arregloEstados[355] = new Array('4246','385','Terminado Unilateralmente','50');
+		arregloEstados[356] = new Array('386','385','Terminado Unilateralmente','50');
+		arregloEstados[357] = new Array('4284','385','Terminado Unilateralmente','50');
+		arregloEstados[358] = new Array('7101','385','Terminado Unilateralmente','50');
+		arregloEstados[359] = new Array('4505','381','Calificación de Participantes','50');
+		arregloEstados[360] = new Array('7100','385','Terminado Unilateralmente','50');
+		arregloEstados[361] = new Array('4504','476','Finalizada','50');
+		arregloEstados[362] = new Array('7103','5013','En Recepción','50');
+		arregloEstados[363] = new Array('386','541','Entrega de Propuesta','55');
+		arregloEstados[364] = new Array('7107','491','Finalizado por mutuo acuerdo','55');
+		arregloEstados[365] = new Array('7112','491','Finalizado por mutuo acuerdo','55');
+		arregloEstados[366] = new Array('7104','491','Finalizado por mutuo acuerdo','55');
+		arregloEstados[367] = new Array('451','385','Terminado Unilateralmente','55');
+		arregloEstados[368] = new Array('4505','373','Registro de Convenio','55');
+		arregloEstados[369] = new Array('7109','5013','En Recepción','55');
+		arregloEstados[370] = new Array('4504','541','Entrega de Propuesta','55');
+		arregloEstados[371] = new Array('4506','418','Desierta','55');
+		arregloEstados[372] = new Array('7102','5013','En Recepción','55');
+		arregloEstados[373] = new Array('4216','476','Finalizada','55');
+		arregloEstados[374] = new Array('4503','5011','Adjudicado - Registro de Contratos','55');
+		arregloEstados[375] = new Array('7108','5011','Adjudicado - Registro de Contratos','55');
+		arregloEstados[376] = new Array('4245','5011','Adjudicado - Registro de Contratos','55');
+		arregloEstados[377] = new Array('7101','491','Finalizado por mutuo acuerdo','55');
+		arregloEstados[378] = new Array('4217','476','Finalizada','55');
+		arregloEstados[379] = new Array('7106','385','Terminado Unilateralmente','55');
+		arregloEstados[380] = new Array('7100','491','Finalizado por mutuo acuerdo','55');
+		arregloEstados[381] = new Array('7103','385','Terminado Unilateralmente','55');
+		arregloEstados[382] = new Array('7105','385','Terminado Unilateralmente','55');
+		arregloEstados[383] = new Array('4245','5012','Ejecución de Contrato','60');
+		arregloEstados[384] = new Array('4600','426','Por Adjudicar','60');
+		arregloEstados[385] = new Array('4503','5012','Ejecución de Contrato','60');
+		arregloEstados[386] = new Array('4504','543','Suspendido','60');
+		arregloEstados[387] = new Array('4601','426','Por Adjudicar','60');
+		arregloEstados[388] = new Array('7100','490','Finalizado por disolución de la persona Jurídica','60');
+		arregloEstados[389] = new Array('4602','426','Por Adjudicar','60');
+		arregloEstados[390] = new Array('7105','491','Finalizado por mutuo acuerdo','60');
+		arregloEstados[391] = new Array('7104','490','Finalizado por disolución de la persona Jurídica','60');
+		arregloEstados[392] = new Array('4286','426','Por Adjudicar','60');
+		arregloEstados[393] = new Array('4283','381','Calificación de Participantes','60');
+		arregloEstados[394] = new Array('7101','490','Finalizado por disolución de la persona Jurídica','60');
+		arregloEstados[395] = new Array('7112','490','Finalizado por disolución de la persona Jurídica','60');
+		arregloEstados[396] = new Array('7108','5012','Ejecución de Contrato','60');
+		arregloEstados[397] = new Array('4207','542','Cancelado','60');
+		arregloEstados[398] = new Array('7103','491','Finalizado por mutuo acuerdo','60');
+		arregloEstados[399] = new Array('7109','4214','Apertura de ofertas','60');
+		arregloEstados[400] = new Array('4505','418','Desierta','60');
+		arregloEstados[401] = new Array('386','5011','Adjudicado - Registro de Contratos','60');
+		arregloEstados[402] = new Array('7107','490','Finalizado por disolución de la persona Jurídica','60');
+		arregloEstados[403] = new Array('4285','426','Por Adjudicar','60');
+		arregloEstados[404] = new Array('7106','491','Finalizado por mutuo acuerdo','60');
+		arregloEstados[405] = new Array('4284','426','Por Adjudicar','60');
+		arregloEstados[406] = new Array('4209','542','Cancelado','60');
+		arregloEstados[407] = new Array('4246','542','Cancelado','60');
+		arregloEstados[408] = new Array('4216','542','Cancelado','60');
+		arregloEstados[409] = new Array('4501','542','Cancelado','60');
+		arregloEstados[410] = new Array('4245','542','Cancelado','60');
+		arregloEstados[411] = new Array('4213','542','Cancelado','60');
+		arregloEstados[412] = new Array('4217','542','Cancelado','60');
+		arregloEstados[413] = new Array('4205','542','Cancelado','60');
+		arregloEstados[414] = new Array('387','542','Cancelado','60');
+		arregloEstados[415] = new Array('451','542','Cancelado','60');
+		arregloEstados[416] = new Array('4209','4214','Apertura de ofertas','65');
+		arregloEstados[417] = new Array('4506','543','Suspendido','65');
+		arregloEstados[418] = new Array('4245','5013','En Recepción','65');
+		arregloEstados[419] = new Array('451','543','Suspendido','65');
+		arregloEstados[420] = new Array('4501','5011','Adjudicado - Registro de Contratos','65');
+		arregloEstados[421] = new Array('7108','5013','En Recepción','65');
+		arregloEstados[422] = new Array('7107','492','Finalizado a solicitud del contratista','65');
+		arregloEstados[423] = new Array('7100','492','Finalizado a solicitud del contratista','65');
+		arregloEstados[424] = new Array('4505','542','Cancelado','65');
+		arregloEstados[425] = new Array('387','5011','Adjudicado - Registro de Contratos','65');
+		arregloEstados[426] = new Array('7101','492','Finalizado a solicitud del contratista','65');
+		arregloEstados[427] = new Array('7112','492','Finalizado a solicitud del contratista','65');
+		arregloEstados[428] = new Array('7106','490','Finalizado por disolución de la persona Jurídica','65');
+		arregloEstados[429] = new Array('4246','5011','Adjudicado - Registro de Contratos','65');
+		arregloEstados[430] = new Array('7104','492','Finalizado a solicitud del contratista','65');
+		arregloEstados[431] = new Array('7103','490','Finalizado por disolución de la persona Jurídica','65');
+		arregloEstados[432] = new Array('4503','5013','En Recepción','65');
+		arregloEstados[433] = new Array('7109','381','Calificación de Participantes','65');
+		arregloEstados[434] = new Array('386','5012','Ejecución de Contrato','65');
+		arregloEstados[435] = new Array('386','5013','En Recepción','65');
+		arregloEstados[436] = new Array('7105','490','Finalizado por disolución de la persona Jurídica','65');
+		arregloEstados[437] = new Array('4205','543','Suspendido','65');
+		arregloEstados[438] = new Array('387','54028','Adjudicado - Convenio de Compra Corporativa','69');
+		arregloEstados[439] = new Array('4503','491','Finalizado por mutuo acuerdo','70');
+		arregloEstados[440] = new Array('7102','385','Terminado Unilateralmente','70');
+		arregloEstados[441] = new Array('4286','383','Adjudicada','70');
+		arregloEstados[442] = new Array('7103','492','Finalizado a solicitud del contratista','70');
+		arregloEstados[443] = new Array('7105','492','Finalizado a solicitud del contratista','70');
+		arregloEstados[444] = new Array('4205','4214','Apertura de ofertas','70');
+		arregloEstados[445] = new Array('7112','543','Suspendido','70');
+		arregloEstados[446] = new Array('7108','385','Terminado Unilateralmente','70');
+		arregloEstados[447] = new Array('4506','373','Registro de Convenio','70');
+		arregloEstados[448] = new Array('387','5012','Ejecución de Contrato','70');
+		arregloEstados[449] = new Array('7101','543','Suspendido','70');
+		arregloEstados[450] = new Array('386','491','Finalizado por mutuo acuerdo','70');
+		arregloEstados[451] = new Array('7104','543','Suspendido','70');
+		arregloEstados[452] = new Array('4285','383','Adjudicada','70');
+		arregloEstados[453] = new Array('4505','4333','Aceptación Proveedor','70');
+		arregloEstados[454] = new Array('4245','491','Finalizado por mutuo acuerdo','70');
+		arregloEstados[455] = new Array('4501','5012','Ejecución de Contrato','70');
+		arregloEstados[456] = new Array('4602','383','Adjudicada','70');
+		arregloEstados[457] = new Array('7106','492','Finalizado a solicitud del contratista','70');
+		arregloEstados[458] = new Array('4209','543','Suspendido','70');
+		arregloEstados[459] = new Array('4601','383','Adjudicada','70');
+		arregloEstados[460] = new Array('4600','383','Adjudicada','70');
+		arregloEstados[461] = new Array('4246','5012','Ejecución de Contrato','70');
+		arregloEstados[462] = new Array('4284','383','Adjudicada','70');
+		arregloEstados[463] = new Array('7109','385','Terminado Unilateralmente','70');
+		arregloEstados[464] = new Array('7107','543','Suspendido','70');
+		arregloEstados[465] = new Array('7100','543','Suspendido','70');
+		arregloEstados[466] = new Array('4283','4210','Publicar preseleccionados','70');
+		arregloEstados[467] = new Array('4503','490','Finalizado por disolución de la persona Jurídica','75');
+		arregloEstados[468] = new Array('7105','543','Suspendido','75');
+		arregloEstados[469] = new Array('4245','490','Finalizado por disolución de la persona Jurídica','75');
+		arregloEstados[470] = new Array('4246','5013','En Recepción','75');
+		arregloEstados[471] = new Array('4505','476','Finalizada','75');
+		arregloEstados[472] = new Array('4216','5012','Ejecución de Contrato','75');
+		arregloEstados[473] = new Array('7102','491','Finalizado por mutuo acuerdo','75');
+		arregloEstados[474] = new Array('7103','543','Suspendido','75');
+		arregloEstados[475] = new Array('386','490','Finalizado por disolución de la persona Jurídica','75');
+		arregloEstados[476] = new Array('7109','491','Finalizado por mutuo acuerdo','75');
+		arregloEstados[477] = new Array('7106','543','Suspendido','75');
+		arregloEstados[478] = new Array('387','5013','En Recepción','75');
+		arregloEstados[479] = new Array('7108','491','Finalizado por mutuo acuerdo','75');
+		arregloEstados[480] = new Array('4501','5013','En Recepción','75');
+		arregloEstados[481] = new Array('4501','385','Terminado Unilateralmente','80');
+		arregloEstados[482] = new Array('7109','490','Finalizado por disolución de la persona Jurídica','80');
+		arregloEstados[483] = new Array('4601','542','Cancelado','80');
+		arregloEstados[484] = new Array('4283','542','Cancelado','80');
+		arregloEstados[485] = new Array('7102','490','Finalizado por disolución de la persona Jurídica','80');
+		arregloEstados[486] = new Array('4245','492','Finalizado a solicitud del contratista','80');
+		arregloEstados[487] = new Array('4600','542','Cancelado','80');
+		arregloEstados[488] = new Array('7108','490','Finalizado por disolución de la persona Jurídica','80');
+		arregloEstados[489] = new Array('387','491','Finalizado por mutuo acuerdo','80');
+		arregloEstados[490] = new Array('4246','491','Finalizado por mutuo acuerdo','80');
+		arregloEstados[491] = new Array('4602','542','Cancelado','80');
+		arregloEstados[492] = new Array('4505','546','Revisión de Oferta','80');
+		arregloEstados[493] = new Array('4503','492','Finalizado a solicitud del contratista','80');
+		arregloEstados[494] = new Array('4216','4214','Apertura de ofertas','80');
+		arregloEstados[495] = new Array('4285','542','Cancelado','80');
+		arregloEstados[496] = new Array('4286','542','Cancelado','80');
+		arregloEstados[497] = new Array('4284','542','Cancelado','80');
+		arregloEstados[498] = new Array('7102','492','Finalizado a solicitud del contratista','85');
+		arregloEstados[499] = new Array('4603','4416','Re-Selección Proveedor','85');
+		arregloEstados[500] = new Array('7108','492','Finalizado a solicitud del contratista','85');
+		arregloEstados[501] = new Array('7109','492','Finalizado a solicitud del contratista','85');
+		arregloEstados[502] = new Array('387','490','Finalizado por disolución de la persona Jurídica','85');
+		arregloEstados[503] = new Array('386','492','Finalizado a solicitud del contratista','85');
+		arregloEstados[504] = new Array('4505','545','Entrega de Oferta','85');
+		arregloEstados[505] = new Array('4501','491','Finalizado por mutuo acuerdo','85');
+		arregloEstados[506] = new Array('4216','5011','Adjudicado - Registro de Contratos','85');
+		arregloEstados[507] = new Array('4246','490','Finalizado por disolución de la persona Jurídica','85');
+		arregloEstados[508] = new Array('4245','543','Suspendido','85');
+		arregloEstados[509] = new Array('4503','543','Suspendido','85');
+		arregloEstados[510] = new Array('4602','418','Desierta','90');
+		arregloEstados[511] = new Array('4505','426','Por Adjudicar','90');
+		arregloEstados[512] = new Array('387','492','Finalizado a solicitud del contratista','90');
+		arregloEstados[513] = new Array('7108','543','Suspendido','90');
+		arregloEstados[514] = new Array('7109','543','Suspendido','90');
+		arregloEstados[515] = new Array('4600','418','Desierta','90');
+		arregloEstados[516] = new Array('4286','418','Desierta','90');
+		arregloEstados[517] = new Array('7102','543','Suspendido','90');
+		arregloEstados[518] = new Array('4217','385','Terminado Unilateralmente','90');
+		arregloEstados[519] = new Array('386','543','Suspendido','90');
+		arregloEstados[520] = new Array('4601','418','Desierta','90');
+		arregloEstados[521] = new Array('4283','418','Desierta','90');
+		arregloEstados[522] = new Array('4284','418','Desierta','90');
+		arregloEstados[523] = new Array('4207','4214','Apertura de ofertas','90');
+		arregloEstados[524] = new Array('4216','5013','En Recepción','90');
+		arregloEstados[525] = new Array('4501','490','Finalizado por disolución de la persona Jurídica','90');
+		arregloEstados[526] = new Array('4246','492','Finalizado a solicitud del contratista','90');
+		arregloEstados[527] = new Array('4603','381','Calificación de Participantes','90');
+		arregloEstados[528] = new Array('4285','418','Desierta','90');
+		arregloEstados[529] = new Array('4213','5012','Ejecución de Contrato','91');
+		arregloEstados[530] = new Array('4217','5012','Ejecución de Contrato','91');
+		arregloEstados[531] = new Array('4217','5011','Adjudicado - Registro de Contratos','92');
+		arregloEstados[532] = new Array('4213','5011','Adjudicado - Registro de Contratos','94');
+		arregloEstados[533] = new Array('387','543','Suspendido','95');
+		arregloEstados[534] = new Array('4216','385','Terminado Unilateralmente','95');
+		arregloEstados[535] = new Array('4501','492','Finalizado a solicitud del contratista','95');
+		arregloEstados[536] = new Array('4207','543','Suspendido','95');
+		arregloEstados[537] = new Array('4603','5011','Adjudicado - Registro de Contratos','95');
+		arregloEstados[538] = new Array('4505','383','Adjudicada','95');
+		arregloEstados[539] = new Array('4217','5013','En Recepción','95');
+		arregloEstados[540] = new Array('4213','5013','En Recepción','95');
+		arregloEstados[541] = new Array('4246','543','Suspendido','95');
+		arregloEstados[542] = new Array('4501','543','Suspendido','100');
+		arregloEstados[543] = new Array('4283','476','Finalizada','100');
+		arregloEstados[544] = new Array('4246','4214','Apertura de ofertas','100');
+		arregloEstados[545] = new Array('4284','476','Finalizada','100');
+		arregloEstados[546] = new Array('4600','476','Finalizada','100');
+		arregloEstados[547] = new Array('4601','476','Finalizada','100');
+		arregloEstados[548] = new Array('4216','491','Finalizado por mutuo acuerdo','100');
+		arregloEstados[549] = new Array('4602','476','Finalizada','100');
+		arregloEstados[550] = new Array('4603','5012','Ejecución de Contrato','100');
+		arregloEstados[551] = new Array('4213','385','Terminado Unilateralmente','100');
+		arregloEstados[552] = new Array('4217','491','Finalizado por mutuo acuerdo','100');
+		arregloEstados[553] = new Array('4285','476','Finalizada','100');
+		arregloEstados[554] = new Array('4505','543','Suspendido','100');
+		arregloEstados[555] = new Array('4286','476','Finalizada','100');
+		arregloEstados[556] = new Array('4213','491','Finalizado por mutuo acuerdo','105');
+		arregloEstados[557] = new Array('4602','5011','Adjudicado - Registro de Contratos','105');
+		arregloEstados[558] = new Array('4216','490','Finalizado por disolución de la persona Jurídica','105');
+		arregloEstados[559] = new Array('4603','5013','En Recepción','105');
+		arregloEstados[560] = new Array('4600','5011','Adjudicado - Registro de Contratos','105');
+		arregloEstados[561] = new Array('4601','5011','Adjudicado - Registro de Contratos','105');
+		arregloEstados[562] = new Array('4217','490','Finalizado por disolución de la persona Jurídica','105');
+		arregloEstados[563] = new Array('4600','5012','Ejecución de Contrato','110');
+		arregloEstados[564] = new Array('4217','492','Finalizado a solicitud del contratista','110');
+		arregloEstados[565] = new Array('4213','490','Finalizado por disolución de la persona Jurídica','110');
+		arregloEstados[566] = new Array('4602','5012','Ejecución de Contrato','110');
+		arregloEstados[567] = new Array('4216','492','Finalizado a solicitud del contratista','110');
+		arregloEstados[568] = new Array('4601','5012','Ejecución de Contrato','110');
+		arregloEstados[569] = new Array('4603','543','Suspendido','110');
+		arregloEstados[570] = new Array('4603','4214','Apertura de ofertas','115');
+		arregloEstados[571] = new Array('4216','543','Suspendido','115');
+		arregloEstados[572] = new Array('4600','5013','En Recepción','115');
+		arregloEstados[573] = new Array('4213','492','Finalizado a solicitud del contratista','115');
+		arregloEstados[574] = new Array('4602','5013','En Recepción','115');
+		arregloEstados[575] = new Array('4601','5013','En Recepción','115');
+		arregloEstados[576] = new Array('4217','543','Suspendido','115');
+		arregloEstados[577] = new Array('4602','385','Terminado Unilateralmente','120');
+		arregloEstados[578] = new Array('4601','385','Terminado Unilateralmente','120');
+		arregloEstados[579] = new Array('4213','543','Suspendido','120');
+		arregloEstados[580] = new Array('4600','385','Terminado Unilateralmente','120');
+		arregloEstados[581] = new Array('4602','491','Finalizado por mutuo acuerdo','125');
+		arregloEstados[582] = new Array('4601','491','Finalizado por mutuo acuerdo','125');
+		arregloEstados[583] = new Array('4600','491','Finalizado por mutuo acuerdo','125');
+		arregloEstados[584] = new Array('4602','490','Finalizado por disolución de la persona Jurídica','130');
+		arregloEstados[585] = new Array('4601','490','Finalizado por disolución de la persona Jurídica','130');
+		arregloEstados[586] = new Array('4600','490','Finalizado por disolución de la persona Jurídica','130');
+		arregloEstados[587] = new Array('4601','492','Finalizado a solicitud del contratista','135');
+		arregloEstados[588] = new Array('4600','492','Finalizado a solicitud del contratista','135');
+		arregloEstados[589] = new Array('4602','492','Finalizado a solicitud del contratista','135');
+		arregloEstados[590] = new Array('4602','543','Suspendido','140');
+		arregloEstados[591] = new Array('4601','543','Suspendido','140');
+		arregloEstados[592] = new Array('4600','543','Suspendido','140');
+
+		
+
+
+
+
+
+
+
+
+    /*****INICIO eliminacion de sesiones caundo se cierra la ventana del navegador***************************************************************/
+    /*Navegadores probados: Internet Explorer, Firefox
+     **/
+    function HandleOnCloseWindow() {
+        //   document.location='/ProcesoContratacion/app/webroot/compras/exe/logout_exe.php?CERRAR=SI';
+    }
+    window.onbeforeunloads = HandleOnCloseWindow;
+    /*****FIN eliminacion de sesiones caundo se cierra la ventana del navegador***************************************************************/
+    function HandleOnClose() {
+        document.location = '/ProcesoContratacion/app/webroot/compras/exe/logout_exe.php';
+    }
+    function HandleOnHome(tipo) {
+        if (tipo == "Empresa") {//vERIFIACR ESTO, PUES LOS PROVEEDORES QUE NO ESTAN ACTIVADOS NO PUEDEN VER ESTA PAGINA
+            document.location = '/ProcesoContratacion/app/webroot/compras/invitaciones/ReporteInvitacionesProveedor10Recientes.php';
+        } else if (tipo == "Entidad") {
+            document.location = '/ProcesoContratacion/app/webroot/compras/Empresa/home.php';
+        }
+    }
+    Object.extend(document, {
+        isDocReady: false,
+        isDocLoaded: false,
+        ready: function (fn) {
+            Event.observe(document, "doc:ready", fn);
+        },
+        load: function (fn) {
+            Event.observe(document, "doc:loaded", fn);
+        }
+    });
+    Event.observe(document, "dom:loaded", function () {
+        Event.fire(document, "doc:ready");
+        document.isDocReady = true;
+        if (document.isDocLoaded)
+            Event.fire(document, "doc:loaded");
+    });
+    Event.observe(window, "load", function () {
+        document.isDocLoaded = true;
+        if (!document.isDocReady)
+            return;
+        Event.fire(document, "doc:loaded");
+    });
+
+
+//document.oncontextmenu = function(){return false}
+
+
+            //servertimestring= '';   //Carga la hora del servidor con la que va a iniciar el reloj
+            //new showLocalTime("divReloj", 0, "larga");
+            servertimestring = new Date(2026,3-1,02,12,50,07);
+            sigueNad(servertimestring, 'divReloj');
+        
+
+
+            if (localStorage.getItem("mostrarAlert") == null){
+                document.getElementById('alertInicial').style.display = "block";
+            } else {
+                document.getElementById('alertInicial').style.display = "none";
+            }
+
+            function ocultarAlert() {
+                localStorage.setItem("mostrarAlert", "1");
+                document.getElementById('alertInicial').style.display = "none";
+            }
+
+        
+
+                                            Calendar.setup({
+                                                inputField: document.getElementById('f_inicio').name,
+                                                ifFormat: "%Y-%m-%d",
+                                                button: "ico_f_inicio",
+                                                align: "Tl",
+                                                singleClick: true
+                                            });
+                                        
+
+                                            Calendar.setup({
+                                                inputField: document.getElementById('f_fin').name,
+                                                ifFormat: "%Y-%m-%d",
+                                                button: "ico_f_fin",
+                                                align: "Tl",
+                                                singleClick: true
+                                            });
+                                        
+
+                            function reloadCaptcha()
+                            {
+                                document.getElementById('captcha_img').src='../exe/generadorCaptcha.php?img=' + Math.random(); 
+                                document.getElementById('image').value="";
+                                return false
+                            }
+                            
+                            
+                            var esProveedor = 'C';
+    consultaMisProcesos = false;
+    

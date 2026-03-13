@@ -1,0 +1,620 @@
+---
+title: "Análisis de Similitud por Acrónimo SERCOP"
+format: html
+execute:
+  echo: false
+  warning: false
+---
+
+## Precisión del Algoritmo por Tipo de Contratación
+
+El siguiente gráfico muestra el porcentaje de similitud promedio entre las bases de datos "OSDC" y "NCO", agrupado por el tipo de contratación.
+
+
+title: "Visualización 1 - Conversión de NCO a proceso formal"
+format: html
+jupyter: python3
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Visualización 1: ¿Qué porcentaje de NCO termina en proceso formal y cuál es su estado final?
+
+## Pregunta analítica
+
+Esta sección busca responder dos preguntas:
+
+1. ¿Qué porcentaje de necesidades de contratación publicadas en NCO presenta una coincidencia confiable con un proceso formal?
+2. Entre los casos que sí presentan coincidencia confiable, ¿cuál es el estado final del proceso asociado?
+
+## Justificación del tipo de gráfico
+
+Se utilizan **gráficos de barras** porque permiten comparar de forma clara cantidades y proporciones entre categorías discretas.
+
+- El primer gráfico compara dos grupos: NCO con proceso formal asociado y NCO sin proceso formal asociado.
+- El segundo gráfico compara la frecuencia de los distintos estados finales del proceso formal.
+
+Este tipo de visualización facilita una lectura rápida y es comprensible para un público no técnico.
+
+```{python}
+import pandas as pd
+import altair as alt
+
+# Evita problemas de renderizado
+alt.renderers.enable("html")
+
+# =========================
+# 1. Carga de datos
+# =========================
+alt.data_transformers.disable_max_rows()
+nco = pd.read_csv("necesidades_contratacion_2025.csv")
+res = pd.read_csv("resultados_similitud.csv")
+
+# =========================
+# 2. Total de NCO
+# =========================
+total_nco = nco["Codigo de Necesidad"].nunique()
+
+# =========================
+# 3. Filtrar solo matches confiables
+# =========================
+res_conf = res[res["Estado_Coincidencia"] == "Match Confiable"].copy()
+
+res_conf["Porcentaje_Similaridad"] = pd.to_numeric(
+    res_conf["Porcentaje_Similaridad"], errors="coerce"
+)
+
+res_best = (
+    res_conf
+    .sort_values(["Codigo_NCO", "Porcentaje_Similaridad"], ascending=[True, False])
+    .drop_duplicates(subset="Codigo_NCO", keep="first")
+    .copy()
+)
+
+nco_con_match = res_best["Codigo_NCO"].nunique()
+nco_sin_match = total_nco - nco_con_match
+porcentaje_match = (nco_con_match / total_nco) * 100
+
+# =========================
+# 4. Agrupar estados finales
+# =========================
+def agrupar_estado(estado):
+    if pd.isna(estado):
+        return "Otros"
+
+    estado = str(estado).strip().lower()
+
+    if "adjudic" in estado or "contrat" in estado:
+        return "Adjudicado / Contratado"
+    elif "desiert" in estado:
+        return "Desierto"
+    elif "cancel" in estado:
+        return "Cancelado"
+    else:
+        return "Otros"
+
+res_best["estado_final_agrupado"] = res_best["Estado_Procesos_Todos"].apply(agrupar_estado)
+
+estado_counts = (
+    res_best["estado_final_agrupado"]
+    .value_counts()
+    .reindex(["Adjudicado / Contratado", "Desierto", "Cancelado", "Otros"], fill_value=0)
+    .reset_index()
+)
+
+estado_counts.columns = ["Estado", "Cantidad"]
+estado_counts["Porcentaje"] = (estado_counts["Cantidad"] / estado_counts["Cantidad"].sum()) * 100
+
+# =========================
+# 5. Tabla resumen
+# =========================
+resumen_df = pd.DataFrame({
+    "Indicador": [
+        "Total de NCO analizadas",
+        "NCO con proceso formal asociado (match confiable)",
+        "Porcentaje de conversión estimada a proceso formal"
+    ],
+    "Valor": [
+        f"{total_nco:,}",
+        f"{nco_con_match:,}",
+        f"{porcentaje_match:.1f}%"
+    ]
+})
+
+resumen_df
+```
+
+```{python}
+conv_df = pd.DataFrame({
+    "Categoria": ["Sin proceso formal asociado", "Con proceso formal asociado"],
+    "Cantidad": [nco_sin_match, nco_con_match]
+})
+
+grafico_conversion = (
+    alt.Chart(conv_df)
+    .mark_bar()
+    .encode(
+        x=alt.X("Categoria:N", title="Categoría"),
+        y=alt.Y("Cantidad:Q", title="Número de NCO"),
+        tooltip=["Categoria", "Cantidad"]
+    )
+    .properties(
+        title="Conversión de NCO hacia proceso formal asociado",
+        width=650,
+        height=400
+    )
+)
+
+texto_conversion = grafico_conversion.mark_text(
+    dy=-10,
+    size=14
+).encode(
+    text=alt.Text("Cantidad:Q", format=",")
+)
+
+grafico_conversion + texto_conversion
+```
+```{python}
+grafico_estado = (
+    alt.Chart(estado_counts)
+    .mark_bar()
+    .encode(
+        x=alt.X("Estado:N", title="Estado final"),
+        y=alt.Y("Cantidad:Q", title="Número de procesos"),
+        tooltip=[
+            "Estado",
+            "Cantidad",
+            alt.Tooltip("Porcentaje:Q", format=".1f")
+        ]
+    )
+    .properties(
+        title="Estado final de los procesos asociados a NCO con match confiable",
+        width=650,
+        height=400
+    )
+)
+
+texto_estado = grafico_estado.mark_text(
+    dy=-10,
+    size=14
+).encode(
+    text=alt.Text("Porcentaje:Q", format=".1f")
+)
+
+grafico_estado + texto_estado
+```
+```{python}
+# =========================
+# 5. Agrupar por Acrónimo (Tipo de Contratación)
+# =========================
+# Extraer el acrónimo antes del primer guion del código de proceso
+res_best["Acronimo"] = res_best["Codigo_Proceso"].astype(str).str.split("-").str[0]
+
+# Contar cuántos procesos formales cayeron en cada acrónimo
+acronimo_counts = (
+    res_best["Acronimo"]
+    .value_counts()
+    .reset_index()
+)
+acronimo_counts.columns = ["Acronimo", "Cantidad"]
+
+# Calcular porcentaje
+total_procesos_validos = acronimo_counts["Cantidad"].sum()
+acronimo_counts["Porcentaje"] = (acronimo_counts["Cantidad"] / total_procesos_validos) * 100
+
+# Filtrar solo los 15 acrónimos más comunes para que el gráfico sea legible
+top_acronimos = acronimo_counts.head(15).copy()
+
+# Generar gráfico
+grafico_acronimos = (
+    alt.Chart(top_acronimos)
+    .mark_bar(color='#4c78a8', cornerRadiusEnd=3)
+    .encode(
+        x=alt.X("Cantidad:Q", title="Cantidad de procesos"),
+        y=alt.Y("Acronimo:N", title="Tipo de Proceso (Acrónimo)", sort="-x"),
+        tooltip=[
+            alt.Tooltip("Acronimo:N", title="Tipo"),
+            alt.Tooltip("Cantidad:Q", title="Cantidad", format=","),
+            alt.Tooltip("Porcentaje:Q", title="Porcentaje (%)", format=".1f")
+        ]
+    )
+    .properties(
+        title=f"Distribución por Tipo de Contratación (Top 15 Acrónimos)",
+        width=650,
+        height=400
+    )
+)
+
+texto_acronimos = grafico_acronimos.mark_text(
+    align="left",
+    baseline="middle",
+    dx=5,
+    size=12
+).encode(
+    text=alt.Text("Cantidad:Q", format=",")
+)
+
+grafico_acronimos + texto_acronimos
+```
+```{python}
+## Visualización 2: Procesos con mayor cambio entre NCO y resultado formal
+
+### Pregunta analítica
+
+¿Qué procesos presentan mayor diferencia entre la necesidad publicada en NCO y el proceso formal adjudicado o contratado?
+
+### Justificación del tipo de gráfico
+
+Se utiliza un **gráfico de barras horizontal** porque el objetivo es construir un **ranking** de casos con mayor cambio.  
+Este tipo de gráfico permite ordenar fácilmente los procesos desde el cambio más alto al más bajo y además facilita la lectura de etiquetas largas, como los códigos de proceso.
+
+En este caso, el cambio se calcula como:
+
+**cambio_textual = 100 - Porcentaje_Similaridad**
+
+Un valor más alto indica una mayor diferencia entre el texto publicado en NCO y el texto del proceso formal asociado.
+```
+```{python}
+
+# =========================
+# 2. Filtrar matches confiables
+# =========================
+res_conf = res[res["Estado_Coincidencia"] == "Match Confiable"].copy()
+
+res_conf["Porcentaje_Similaridad"] = pd.to_numeric(
+    res_conf["Porcentaje_Similaridad"], errors="coerce"
+)
+
+# Conservar solo el mejor match por Codigo_NCO
+res_best = (
+    res_conf
+    .sort_values(["Codigo_NCO", "Porcentaje_Similaridad"], ascending=[True, False])
+    .drop_duplicates(subset="Codigo_NCO", keep="first")
+    .copy()
+)
+
+# =========================
+# 3. Filtrar procesos adjudicados / contratados
+# =========================
+def es_resultado_formal(estado):
+    if pd.isna(estado):
+        return False
+    
+    estado = str(estado).strip().lower()
+    
+    claves = [
+        "adjudic",
+        "contrat",
+        "ejecución",
+        "ejecucion",
+        "recepción",
+        "recepcion",
+        "finalizada",
+        "finalizado"
+    ]
+    
+    return any(k in estado for k in claves)
+
+res_best = res_best[res_best["Estado_Procesos_Todos"].apply(es_resultado_formal)].copy()
+
+# =========================
+# 4. Crear variable de cambio
+# =========================
+res_best["cambio_textual"] = 100 - res_best["Porcentaje_Similaridad"]
+
+# Etiqueta corta solo para mostrar en el eje
+res_best["proceso_label"] = res_best["Codigo_Proceso"].astype(str)
+
+# =========================
+# 5. Seleccionar top 20 de mayor cambio
+# =========================
+top_cambio = (
+    res_best
+    .sort_values("cambio_textual", ascending=False)
+    .head(20)
+    .copy()
+)
+
+top_cambio = top_cambio[
+    [
+        "proceso_label",
+        "Codigo_Proceso",
+        "Codigo_NCO",
+        "Entidad_Procesos_Todos",
+        "Provincia",
+        "Ciudad",
+        "Porcentaje_Similaridad",
+        "cambio_textual",
+        "Descripcion_Necesidad",
+        "Objeto_Procesos_Todos",
+        "Estado_Procesos_Todos"
+    ]
+]
+
+top_cambio
+
+```
+```{python}
+grafico_top_cambio = (
+    alt.Chart(top_cambio)
+    .mark_bar()
+    .encode(
+        x=alt.X(
+            "cambio_textual:Q",
+            title="Cambio textual (%)"
+        ),
+        y=alt.Y(
+            "proceso_label:N",
+            sort="-x",
+            title="Código del proceso"
+        ),
+        tooltip=[
+            alt.Tooltip("Codigo_Proceso:N", title="Código proceso"),
+            alt.Tooltip("Codigo_NCO:N", title="Código NCO"),
+            alt.Tooltip("Entidad_Procesos_Todos:N", title="Entidad"),
+            alt.Tooltip("Provincia:N", title="Provincia"),
+            alt.Tooltip("Ciudad:N", title="Ciudad"),
+            alt.Tooltip("Porcentaje_Similaridad:Q", title="Similitud (%)", format=".2f"),
+            alt.Tooltip("cambio_textual:Q", title="Cambio (%)", format=".2f"),
+            alt.Tooltip("Estado_Procesos_Todos:N", title="Estado proceso"),
+            alt.Tooltip("Descripcion_Necesidad:N", title="Descripción NCO"),
+            alt.Tooltip("Objeto_Procesos_Todos:N", title="Objeto proceso")
+        ]
+    )
+    .properties(
+        title="Top 20 procesos con mayor cambio entre NCO y proceso formal",
+        width=700,
+        height=500
+    )
+)
+
+texto_top_cambio = grafico_top_cambio.mark_text(
+    align="left",
+    baseline="middle",
+    dx=5,
+    size=11
+).encode(
+    text=alt.Text("cambio_textual:Q", format=".1f")
+)
+
+grafico_top_cambio + texto_top_cambio
+```
+```{python}
+# =========================
+# 2. Filtrar matches confiables (General)
+# =========================
+res_conf = res[res["Estado_Coincidencia"] == "Match Confiable"].copy()
+
+res_conf["Porcentaje_Similaridad"] = pd.to_numeric(
+    res_conf["Porcentaje_Similaridad"], errors="coerce"
+)
+
+# Mejor match por cada NCO
+res_best = (
+    res_conf
+    .sort_values(["Codigo_NCO", "Porcentaje_Similaridad"], ascending=[True, False])
+    .drop_duplicates(subset="Codigo_NCO", keep="first")
+    .copy()
+)
+
+# =========================
+# 3. Filtrar procesos adjudicados / contratados
+# =========================
+def es_resultado_formal(estado):
+    if pd.isna(estado):
+        return False
+    
+    estado = str(estado).strip().lower()
+    return ("adjudic" in estado) or ("contrat" in estado)
+
+res_best = res_best[res_best["Estado_Procesos_Todos"].apply(es_resultado_formal)].copy()
+
+# =========================
+# 4. Crear cambio textual
+# =========================
+res_best["cambio_textual"] = 100 - res_best["Porcentaje_Similaridad"]
+
+# =========================
+# 5. Extraer tipo de contratación desde Codigo_Proceso
+# =========================
+res_best["tipo_contratacion"] = (
+    res_best["Codigo_Proceso"]
+    .astype(str)
+    .str.split("-")
+    .str[0]
+)
+
+# Opcional: quedarte solo con los tipos más frecuentes
+top_tipos = res_best["tipo_contratacion"].value_counts().head(6).index
+res_plot = res_best[res_best["tipo_contratacion"].isin(top_tipos)].copy()
+
+# =========================
+# 6. Histograma por tramos de 10%
+# =========================
+grafico_bins_facet = (
+    alt.Chart(res_plot)
+    .mark_bar()
+    .encode(
+        x=alt.X("cambio_textual:Q", bin=alt.Bin(step=10), title="Rango de cambio textual (%)"),
+        y=alt.Y("count():Q", title="Número de procesos"),
+        color=alt.Color("tipo_contratacion:N", legend=None)
+    )
+    .properties(width=180, height=220)
+    .facet(
+        column=alt.Column("tipo_contratacion:N", title="Tipo de contratación")
+    )
+)
+
+grafico_bins_facet
+```
+```{python}
+## Visualización 3: Concentración territorial e institucional de los casos con alto cambio
+
+### Pregunta analítica
+
+¿En qué provincias y entidades se concentran los casos donde existe un alto cambio entre la necesidad publicada en NCO y el proceso formal asociado?
+
+### Justificación del tipo de gráfico
+
+Se utilizan **gráficos de barras horizontales** porque permiten comparar de forma clara categorías con nombres largos, como provincias y entidades contratantes.
+
+Además, el gráfico incorpora una **segunda dimensión visual mediante el color**, que representa la **tasa de alto cambio**.  
+De esta manera, la longitud de la barra muestra el número de casos, mientras que el color permite identificar qué provincias o entidades presentan una proporción relativamente mayor de casos con alto cambio.
+
+En esta visualización, se define como **alto cambio** a los casos donde:
+
+**cambio_textual >= 20**
+
+donde:
+
+**cambio_textual = 100 - Porcentaje_Similaridad**
+```
+```{python}
+
+# =========================
+# 2. Filtrar matches confiables
+# =========================
+res_conf = res[res["Estado_Coincidencia"] == "Match Confiable"].copy()
+
+res_conf["Porcentaje_Similaridad"] = pd.to_numeric(
+    res_conf["Porcentaje_Similaridad"], errors="coerce"
+)
+
+# Mejor match por cada Codigo_NCO
+res_best = (
+    res_conf
+    .sort_values(["Codigo_NCO", "Porcentaje_Similaridad"], ascending=[True, False])
+    .drop_duplicates(subset="Codigo_NCO", keep="first")
+    .copy()
+)
+
+# =========================
+# 3. Filtrar procesos formales
+# =========================
+def es_resultado_formal(estado):
+    if pd.isna(estado):
+        return False
+    
+    estado = str(estado).strip().lower()
+    
+    claves = [
+        "adjudic",
+        "contrat",
+        "ejecución",
+        "ejecucion",
+        "recepción",
+        "recepcion",
+        "finalizada",
+        "finalizado"
+    ]
+    
+    return any(k in estado for k in claves)
+
+res_best = res_best[res_best["Estado_Procesos_Todos"].apply(es_resultado_formal)].copy()
+
+# =========================
+# 4. Crear variables analíticas
+# =========================
+res_best["cambio_textual"] = 100 - res_best["Porcentaje_Similaridad"]
+
+umbral_alto_cambio = 20
+res_best["alto_cambio"] = res_best["cambio_textual"] >= umbral_alto_cambio
+
+# =========================
+# 5. Agregación por provincia
+# =========================
+prov_df = (
+    res_best
+    .groupby("Provincia", dropna=False)
+    .agg(
+        total_procesos=("Codigo_NCO", "nunique"),
+        casos_alto_cambio=("alto_cambio", "sum"),
+        tasa_alto_cambio=("alto_cambio", "mean"),
+        cambio_promedio=("cambio_textual", "mean")
+    )
+    .reset_index()
+)
+
+prov_df = prov_df[prov_df["casos_alto_cambio"] > 0].copy()
+
+top_prov = (
+    prov_df
+    .sort_values(["casos_alto_cambio", "tasa_alto_cambio"], ascending=[False, False])
+    .head(15)
+    .copy()
+)
+
+# =========================
+# 6. Agregación por entidad
+# =========================
+ent_df = (
+    res_best
+    .groupby("Entidad_Procesos_Todos", dropna=False)
+    .agg(
+        total_procesos=("Codigo_NCO", "nunique"),
+        casos_alto_cambio=("alto_cambio", "sum"),
+        tasa_alto_cambio=("alto_cambio", "mean"),
+        cambio_promedio=("cambio_textual", "mean")
+    )
+    .reset_index()
+)
+
+# filtro mínimo para evitar entidades con muy pocos casos
+ent_df = ent_df[ent_df["total_procesos"] >= 15].copy()
+ent_df = ent_df[ent_df["casos_alto_cambio"] > 0].copy()
+
+top_ent = (
+    ent_df
+    .sort_values(["casos_alto_cambio", "tasa_alto_cambio"], ascending=[False, False])
+    .head(15)
+    .copy()
+)
+
+top_prov["tasa_pct"] = top_prov["tasa_alto_cambio"] * 100
+top_ent["tasa_pct"] = top_ent["tasa_alto_cambio"] * 100
+```
+```{python}
+grafico_provincias = (
+    alt.Chart(top_prov)
+    .mark_bar()
+    .encode(
+        x=alt.X("casos_alto_cambio:Q", title="Número de casos con alto cambio"),
+        y=alt.Y("Provincia:N", sort="-x", title="Provincia"),
+        color=alt.Color(
+            "tasa_pct:Q",
+            title="Tasa de alto cambio (%)"
+        ),
+        tooltip=[
+            alt.Tooltip("Provincia:N", title="Provincia"),
+            alt.Tooltip("casos_alto_cambio:Q", title="Casos alto cambio"),
+            alt.Tooltip("total_procesos:Q", title="Total procesos"),
+            alt.Tooltip("tasa_pct:Q", title="Tasa alto cambio (%)", format=".1f"),
+            alt.Tooltip("cambio_promedio:Q", title="Cambio promedio (%)", format=".2f")
+        ]
+    )
+    .properties(
+        title="Provincias con mayor concentración de casos de alto cambio",
+        width=700,
+        height=420
+    )
+)
+
+texto_provincias = grafico_provincias.mark_text(
+    align="left",
+    baseline="middle",
+    dx=5,
+    size=11
+).encode(
+    text=alt.Text("casos_alto_cambio:Q", format=",")
+)
+
+grafico_provincias + texto_provincias
+```
+```{python}
+```
+```{python}
+```
+```{python}
+```
