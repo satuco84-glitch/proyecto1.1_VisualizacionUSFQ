@@ -355,6 +355,7 @@ chart_todos_tron = (grafico_barras + texto_labels).configure(
 display(chart_todos_tron)
 ```
 En este gráfico se puede observar un patrón claro que nos indica que los procesos identificados con match confiable se encuentran en estados finales de contratación (adjudicado, finalizado o ejecución) con 15,475 procesos y con 2,839 procesos desiertos.
+
 ### Distribución por tipo de contratación.
 
 ::: {layout-ncol=2}
