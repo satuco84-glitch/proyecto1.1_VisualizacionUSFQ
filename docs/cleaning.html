@@ -178,7 +178,7 @@ AUDITORÍA DE PREPARACIÓN DE DATOS
 
 
 
-<div id="2936068f" class="cell" data-execution_count="1">
+<div id="026350f6" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 
 <style>
@@ -267,7 +267,7 @@ Carga de los Sistemas de Datos
 <p>
 Se integran tres fuentes principales: <b>Necesidades (NCO)</b>, <b>Procesos SERCOP</b> y el motor de <b>Similitud</b>.
 </p>
-<div id="c0821df8" class="cell" data-execution_count="2">
+<div id="31a66227" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -300,7 +300,7 @@ Exploración del Cerebro de Datos
 <p>
 Análisis de la estructura del dataset de resultados, producido por el motor NLP.
 </p>
-<div id="f5c854ce" class="cell" data-execution_count="3">
+<div id="59bf1bf7" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspección de columnas y tipos en el dataset de resultados</span></span>
@@ -326,7 +326,7 @@ Dimensiones del Dataset: (39567, 19)</code></pre>
 <p style="margin-top:20px;">
 <b>Muestra de Datos Normalizados:</b>
 </p>
-<div id="1813a3a0" class="cell" data-execution_count="4">
+<div id="244d8a98" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 
@@ -441,7 +441,7 @@ Gestión de Integridad (Nulos)
 <p>
 Identificación de vacíos en campos críticos tras el proceso de scraping y matching.
 </p>
-<div id="ee253929" class="cell" data-execution_count="5">
+<div id="4ac5ac90" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conteo de valores nulos en campos de decisión</span></span>
@@ -498,7 +498,7 @@ Filtrado Estratégico
 <p>
 Selección de la ventana temporal y estados de procesos para el análisis final.
 </p>
-<div id="df05b1b1" class="cell" data-execution_count="6">
+<div id="5071b8eb" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrado de procesos publicados en el ciclo 2025</span></span>
@@ -522,7 +522,7 @@ Justificación Técnica
 El objetivo de este protocolo es solventar la fragmentación entre la planificación (NCO) y la ejecución (SERCOP). Dado que no existe una llave primaria (ID único) compartida entre ambos sistemas en el portal público, la única vía científica de unión es la <b>Similitud Contextual Basada en Texto</b>.
 </p>
 <p>
-Las decisiones de limpieza (Stemming, Umbral del 60%, filtrado por entidad) aseguran que el análisis visual posterior se base en comparaciones lógicamente válidas, descartando errores de “ruido textual” comunes en sistemas de contratación masivos.
+Las decisiones de limpieza (Stemming, Umbral del 75%, filtrado por entidad) aseguran que el análisis visual posterior se base en comparaciones lógicamente válidas, descartando errores de “ruido textual” comunes en sistemas de contratación masivos.
 </p>
 </div>
 </div>

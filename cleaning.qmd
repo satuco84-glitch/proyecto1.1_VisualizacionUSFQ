@@ -201,7 +201,7 @@ print(f"Dataset filtrado (Similitud >= 75%): {len(df_final)} registros confiable
 El objetivo de este protocolo es solventar la fragmentación entre la planificación (NCO) y la ejecución (SERCOP). Dado que no existe una llave primaria (ID único) compartida entre ambos sistemas en el portal público, la única vía científica de unión es la <b>Similitud Contextual Basada en Texto</b>.
 </p>
 <p>
-Las decisiones de limpieza (Stemming, Umbral del 60%, filtrado por entidad) aseguran que el análisis visual posterior se base en comparaciones lógicamente válidas, descartando errores de "ruido textual" comunes en sistemas de contratación masivos.
+Las decisiones de limpieza (Stemming, Umbral del 75%, filtrado por entidad) aseguran que el análisis visual posterior se base en comparaciones lógicamente válidas, descartando errores de "ruido textual" comunes en sistemas de contratación masivos.
 </p>
 </div>
 

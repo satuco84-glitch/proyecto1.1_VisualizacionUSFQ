@@ -1,5 +1,5 @@
 ---
-title: " Visualizaciones "
+title: "Visualizaciones"
 format: html
 jupyter: python3
 execute:
@@ -143,11 +143,11 @@ kpi_html = f"""
         <div class="kpi-value">{total_nco:,}</div>
     </div>
     <div class="kpi-card">
-        <div class="kpi-title">NCO -> Proceso</div>
+        <div class="kpi-title">NCO vinculadas a proceso</div>
         <div class="kpi-value">{nco_con_match:,}</div>
     </div>
     <div class="kpi-card">
-        <div class="kpi-title">Tasa Conversión</div>
+        <div class="kpi-title">Tasa de conversión</div>
         <div class="kpi-value">{porcentaje_match_nco:.1f}%</div>
     </div>
     
@@ -156,11 +156,11 @@ kpi_html = f"""
         <div class="kpi-value">{total_procesos:,}</div>
     </div>
     <div class="kpi-card purple">
-        <div class="kpi-title">Procesos Identificados SERCOP</div>
+        <div class="kpi-title">Procesos SERCOP vinculados</div>
         <div class="kpi-value">{procesos_identificados:,}</div>
     </div>
     <div class="kpi-card purple">
-        <div class="kpi-title">Tasa en procesos</div>
+        <div class="kpi-title">Cobertura sobre procesos</div>
         <div class="kpi-value">{porcentaje_identificacion_procesos:.1f}%</div>
     </div>
     
@@ -169,34 +169,32 @@ kpi_html = f"""
 
 display(HTML(kpi_html))
 ```
-Datos contenidos en los datasets.
+Resumen descriptivo de los principales indicadores contenidos en los datasets analizados.
 
 ## Visualización 1: Tasa de conversión
 
 ### Pregunta analítica
-¿Qué porcentaje de NCO termina en proceso formal y cuál es su estado final? 
+¿Qué proporción de necesidades de contratación publicadas en NCO logra vincularse con un proceso formal registrado en SERCOP y cuál es el estado final de esos procesos?
 
-Después de usar un algoritmo de búsqueda para hacer un match entre la necesidad de compra y el proceso formal subido a la base de datos del SERCOP (OCDS), se busca obtener cuántos de los procesos con un match confiable, superior al 75%, llegan a un proceso formal y desagregar esta información en base a los diferentes tipos de estado que se manejan dentro de los procesos de compra estatal.
+Para responder esta pregunta, se aplica un algoritmo de emparejamiento basado en similitud textual entre la descripción de la necesidad y el objeto del proceso formal publicado en la base OCDS del SERCOP. A partir de ello, se identifican los casos con coincidencia confiable, definida por una similitud igual o superior al 75%.
 
-Para esto planteamos dos preguntas adicionales:
+A partir de esta lógica analítica se derivan dos preguntas complementarias:
 
 1. ¿Cuántas necesidades de contratación publicadas en NCO presentan una coincidencia confiable con un proceso formal?
-2. Entre los casos que sí presentan coincidencia confiable, ¿cuál es el estado final del proceso asociado?
+2. Entre los casos con coincidencia confiable, ¿cuál es la distribución de los estados finales del proceso asociado?
 
 ## Justificación del tipo de gráfico
 
-Se utilizan **gráficos de barras** porque permiten comparar de forma clara cantidades y proporciones entre categorías discretas, así como **gráficos de barras horizontales** porque permiten comparar con claridad magnitudes entre categorías y facilitan la lectura cuando las etiquetas son largas.
+Se utilizan **gráficos de barras** porque permiten comparar con claridad cantidades y proporciones entre categorías discretas. Además, se emplean **barras horizontales** cuando las etiquetas son extensas, ya que mejoran la legibilidad y facilitan la comparación entre categorías.
 
-- El primer gráfico muestra los procesos identificados con NCO en base al dataset OCDS.
-- El segundo gráfico muestra el número de procesos por cada estado formal.
+- El primer gráfico muestra la proporción de NCO que pudieron vincularse con procesos formales y, de forma complementaria, la cobertura de procesos SERCOP que fueron asociados a una NCO.
+- El segundo gráfico presenta la distribución de los procesos vinculados según su estado formal.
 
 
 ```{python}
 #| label: fig-nco-eficiencia
 #| fig-cap: "Análisis de conversión NCO a procesos SERCOP identificados."
 
-
-max_y = max(total_nco, total_procesos)
 
 # Datos para Conversión de NCO
 conv_df = pd.DataFrame({
@@ -216,7 +214,7 @@ grafico_nco = (
     .mark_bar(color="#00FF7F", opacity=0.8, stroke="#00FF7F", strokeWidth=1, cornerRadiusEnd=5)
     .encode(
         x=alt.X("Categoria:N", title="Conversión en NCO", axis=alt.Axis(labelAngle=0)),
-        y=alt.Y("Cantidad:Q", title="Registros", scale=alt.Scale(domain=[0, max_y])),
+        y=alt.Y("Cantidad:Q", title="Registros", scale=alt.Scale(domain=[0, total_nco])),
         tooltip=["Categoria", "Cantidad"]
     )
     .properties(title="NCO -> PROCESO", width=250, height=250)
@@ -231,8 +229,8 @@ grafico_proc = (
     alt.Chart(proc_df)
     .mark_bar(color="#00aaffff", opacity=0.8, stroke="#00aaffff", strokeWidth=1, cornerRadiusEnd=5)
     .encode(
-        x=alt.X("Categoria:N", title="Conversión en OCDS", axis=alt.Axis(labelAngle=0)),
-        y=alt.Y("Cantidad:Q", title=None, scale=alt.Scale(domain=[0, max_y])),
+        x=alt.X("Categoria:N", title="Cobertura en SERCOP", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("Cantidad:Q", title=None, scale=alt.Scale(domain=[0, total_procesos])),
         tooltip=["Categoria", "Cantidad"]
     )
     .properties(title="IDENTIFICACIÓN SERCOP", width=250, height=250)
@@ -272,9 +270,9 @@ chart_final_contraste = alt.hconcat(
 display(chart_final_contraste)
 ```
 
-Grupo 1: Necesidades de contratación (NCO) con proceso formal asociado en base al total de NCOs publicadas. Para el año 2025 se observa que de las 229,782 publicaciones solo 19,969 tienen proceso formal asociado.
+Panel A: De un total de 252,658 necesidades de contratación publicadas en 2025, 19,969 presentan una coincidencia confiable con un proceso formal, lo que equivale a una tasa de conversión del 7.9%.
 
-Grupo 2: Los procesos formales con un match confiable con NCO en base a las publicaciones en la base de datos del SERCOP. Para este grupo se observa que de los procesos publicados en el 2025 (39,567) se tiene un match confiable de 19,969. 
+Panel B: De los 39,567 procesos publicados en la base OCDS/SERCOP durante 2025, 19,969 pudieron vincularse con una NCO, lo que representa una cobertura aproximada del 50.5% del total de procesos.
 
 
 ```{python}
@@ -299,7 +297,7 @@ todos_estados_counts.columns = ["Estado", "Cantidad"]
 # Base común para ambas capas (solo datos y ejes principales)
 base_ranking = alt.Chart(todos_estados_counts).encode(
     x=alt.X("Cantidad:Q", title="NÚMERO DE PROCESOS"),
-    y=alt.Y("Estado:N", title="ESTADO ORIGINAL", sort="x"),
+    y=alt.Y("Estado:N", title="ESTADO ORIGINAL", sort="-x"),
     tooltip=["Estado", "Cantidad"]
 )
 
@@ -354,9 +352,9 @@ chart_todos_tron = (grafico_barras + texto_labels).configure(
 
 display(chart_todos_tron)
 ```
-En este gráfico se puede observar un patrón claro que nos indica que los procesos identificados con match confiable se encuentran en estados finales de contratación (adjudicado, finalizado o ejecución) con 15,475 procesos y con 2,839 procesos desiertos.
+El gráfico evidencia una concentración importante de procesos vinculados en estados avanzados del ciclo de contratación, especialmente en ejecución, finalización y adjudicación. En conjunto, estos estados reúnen la mayor parte de los casos con coincidencia confiable, mientras que también se observan 2,839 procesos en estado desierto.
 
-### Distribución por tipo de contratación.
+### Complemento descriptivo: distribución por tipo de contratación
 
 ::: {layout-ncol=2}
 
@@ -438,12 +436,12 @@ display(HTML(f"""
 ```
 
 ::: 
-La gran mayoría de los procesos con estado formal en la contratación estatal para el año 2025 son por medio de subasta inversa electrónica con 13,916 casos.
+La modalidad de **Subasta Inversa Electrónica (SIE)** concentra 13,916 procesos, lo que representa la mayor parte de los procesos vinculados. Este patrón sugiere que la conversión de NCO hacia procesos formales se concentra principalmente en modalidades de alta frecuencia dentro del sistema de contratación pública.
 
 ## Visualización 2: Integridad de la información
 ### Pregunta analítica
 
-¿Qué procesos presentan mayor diferencia entre la necesidad publicada en NCO y el proceso formal adjudicado o contratado?
+¿Qué procesos en estados avanzados del ciclo de contratación presentan mayor diferencia entre la necesidad publicada en NCO y el objeto del proceso formal asociado?
 
 ### Justificación del tipo de gráfico
 
@@ -540,7 +538,7 @@ top_cambio = top_cambio[
 
 ## Procesos adjudicados, contratados, finalizados o en ejecución
 
-Para un análisis rápido de la integridad de la información entre NCO y el proceso formal, hemos categorizado los resultados en base al grado de modificación umbral del 20%.
+Para facilitar la interpretación, los casos con match confiable único y estado formal se clasifican con base en un umbral de 20% de cambio textual, diferenciando entre coincidencias con cambio mínimo y coincidencias con alto cambio.
 
 ```{python}
 #| echo: false
@@ -580,7 +578,7 @@ kpi_html = f"""
 
 </div>
 <div style="color: #888; font-family: monospace; font-size: 0.8rem; margin-top: 10px; padding-left: 5px;">
-    Total de NCOs con match confiable único analizados: <b>{total_conf_unique:,}</b>
+    Total de casos con match confiable único analizados: <b>{total_conf_unique:,}</b>
 </div>
 """
 
@@ -654,17 +652,17 @@ chart_ranking_tron = (barras_cambio + texto_cambio_labels).configure(
 
 display(chart_ranking_tron)
 ```
-Se puede observar que dentro de los procesos con cambio textual y diferencias entre la necesidad de contratación y el objeto de compra publicado, 8 procesos pertenecen al tipo de subasta inversa electrónica, lo cual guarda concordancia con la visualización anterior que indicaba que el grueso de la contratación pública se maneja mediante la subasta inversa.
+Se observa que 8 de los 20 procesos con mayor cambio textual corresponden a la modalidad de subasta inversa electrónica. Este resultado es consistente con su predominio dentro del conjunto analizado; por ello, su presencia en el ranking puede explicarse, al menos en parte, por su mayor volumen relativo y no necesariamente por una mayor propensión intrínseca al cambio textual.
 
 
 
 ## Mapa de Calor: Concentración de alto cambio en entidades.
 
-Este mapa de calor permite observar qué entidades y qué tipos de compras (acrónimos como SIE, MCO, etc.) concentran los mayores volúmenes de modificaciones significativas respecto a NCO.
+Este mapa de calor permite identificar qué entidades y qué tipos de compra concentran un mayor número de procesos clasificados con alto cambio textual respecto a la necesidad publicada en NCO.
 
 ### Justificación del tipo de gráfico
 
-Se tiene dos variables categóricas entidad y tipo de compra y una métrica cuantitativa número de procesos, un heatmap está pensado justamente para organizar observaciones en una matriz según dos variables y representar una tercera con intensidad de color.
+Se utiliza un **mapa de calor** porque el análisis combina dos variables categóricas —entidad y tipo de compra— con una métrica cuantitativa asociada: el número de procesos con alto cambio textual. Esta estructura matricial permite detectar patrones de concentración y resaltar visualmente las combinaciones entidad–tipo de compra con mayor frecuencia de casos relevantes.
 
 ```{python}
 #| label: fig-heatmap-cambio
@@ -733,7 +731,7 @@ heatmap_alto_cambio = alt.Chart(counts).mark_rect(stroke="#3d023dff", strokeWidt
 
 display(heatmap_alto_cambio)
 ```
-En este gráfico podemos corroborar qué entidad maneja la mayor diferencia textual, lo cual nos da una bandera roja para realizar un análisis más exhaustivo dentro de los procesos de dichas entidades. 
+Este gráfico permite identificar qué entidades y modalidades concentran más casos con alto cambio textual. Estas concentraciones deben interpretarse como señales de alerta para priorizar revisiones más detalladas, pero no constituyen por sí mismas evidencia directa de irregularidad.
 ```{python}
 #| echo: false
 #| label: fig-distribucion-tipo
@@ -793,7 +791,7 @@ grafico_bins_facet = (
     )
     .properties(width=150, height=180)
     .facet(
-        column=alt.Column("tipo_contratacion:N", title="DISTRIBUCIÓN POR TIPO DE CONTRATACIÓN (MEJORES MATCHES)")
+        column=alt.Column("tipo_contratacion:N", title="DISTRIBUCIÓN POR TIPO DE CONTRATACIÓN")
     )
     .configure(
         background="#0C0C0C"
@@ -820,7 +818,7 @@ grafico_bins_facet = (
 
 display(grafico_bins_facet)
 ```
-Este gráfico de barras facetado nos permite visualizar en general que el tipo de contratación SIE (subasta inversa electrónica) tiene la mayoría de cambios textuales alrededor del 10%. Esto implica que dichos cambios podrían venir de errores de tipeo o uso de sinónimos, pero sin alterar semánticamente el objeto de compra.
+El gráfico facetado permite observar que la distribución del cambio textual varía según el tipo de procedimiento. En modalidades como SIE, una parte importante de los casos se concentra en rangos relativamente bajos de cambio, lo que sugiere ajustes menores de redacción, estandarización o uso de términos equivalentes, sin implicar necesariamente una alteración sustantiva del objeto de compra.
 
 ## Visualización 3: Patrones territoriales y de entidades
 
@@ -1173,9 +1171,9 @@ grafico_tipo_tron = (
 
 display(grafico_tipo_tron)
 ```
-Esta visualización identifica los rubros o categorías de compra que sufren mayores modificaciones textuales durante la fase de contratación. Es interesante ver que, a pesar de que la mayoría de entidades usan la subasta inversa electrónica para realizar sus contrataciones, esta es una de las que presenta una menor tasa de cambio, mientras que las tasas altas de cambio se encuentran en las cuantías ínfimas.
+Esta visualización permite comparar el cambio textual promedio entre tipos de procedimiento. Aunque la subasta inversa electrónica concentra gran parte de los procesos analizados, su cambio promedio no se ubica entre los más altos; en cambio, otros procedimientos menos frecuentes muestran promedios mayores, lo que sugiere una mayor heterogeneidad entre la necesidad inicial y el proceso formal asociado.
 
-## Visualizaciónes extras: Actividad de Publicación por mes, hora y día
+## Visualizaciones extras: Actividad de publicación por mes, hora y día
 
 
 Estas visualizaciones nos permiten identificar estacionalidad mensual y patrones horarios en la publicación de procesos formales.
@@ -1257,7 +1255,7 @@ if "Fecha_Publicacion_Procesos" in procesos_unicos.columns:
 
 ```
 
-Podemos observar que en los inicios de año fiscal se tiene pocas publicaciones mientras que tenemos un incremento sostenido hasta Abril cayendo a mediado de año con una recuperacion en Julio, volviendo a caer para recuperar a finales del año fiscal.
+Se observa un menor número de publicaciones al inicio del año, seguido de un crecimiento sostenido hasta abril. Posteriormente aparece una caída a mitad de año, una recuperación en julio y un nuevo repunte hacia el cierre del periodo analizado.
 
 ```{python}
 #| echo: false
@@ -1290,7 +1288,7 @@ if "Fecha_Publicacion_Procesos" in procesos_unicos.columns:
 
     display(grafico_hora_tron)
 ```
-En esta gráfica podemos observar datos atípicos o extraños dentro del normal funcionamiento de las entidades públicas, ya que podemos ver que existen procesos publicados fuera del horario laboral. Dicho horario resulta sospechoso; por ejemplo, tenemos procesos publicados a partir de las 9:00 p. m. hasta medianoche, mientras que la gran mayoría se realizan dentro de un horario normal de trabajo.
+En esta gráfica se observan publicaciones realizadas fuera del horario laboral habitual. Estos casos pueden considerarse atípicos y constituyen un punto de interés para revisión, especialmente cuando se concentran entre las 21:00 y la medianoche, aunque por sí solos no permiten afirmar una anomalía administrativa.
 
 
 ```{python}
@@ -1325,4 +1323,4 @@ if "Fecha_Publicacion_Procesos" in procesos_unicos.columns:
 
     display(grafico_dia_tron)
 ```
-En esta gráfica se observa otro tipo de dato extraño, ya que se detectan publicaciones realizadas fuera de los días laborales, como sábado y domingo.
+En esta gráfica también se identifican publicaciones realizadas fuera de los días laborables, particularmente en sábado y domingo. Estos registros pueden considerarse atípicos y merecen una revisión contextual adicional antes de extraer conclusiones sobre su significado operativo.
