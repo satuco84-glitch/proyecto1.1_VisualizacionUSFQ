@@ -24,9 +24,13 @@ website:
 format:
   html:
     theme: darkly
+    css: neo-dark-glass.css
     code-fold: true
     toc: true
     toc-location: left
+    smooth-scroll: true
+
+lang: es
 
 execute:
   engine: jupyter
