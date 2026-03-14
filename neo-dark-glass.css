@@ -353,3 +353,154 @@ body.nav-sidebar.docked #quarto-content {
     padding-right: 8px;
   }
 }
+
+/* =========================================================
+   GLOBAL FIX: texto cortado / contenido debajo del menú o TOC
+   ========================================================= */
+
+/* 1) Nunca permitir scroll horizontal oculto por desborde */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 2) Contenedores principales seguros */
+#quarto-content,
+#quarto-document-content,
+main.content,
+.page-layout-article .content,
+.page-layout-full .content,
+.page-layout-article #quarto-document-content,
+.page-layout-full #quarto-document-content {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow-x: visible !important;
+}
+
+/* 3) Todos los hijos directos deben respetar el ancho disponible */
+#quarto-document-content>*,
+main.content>*,
+main.content section,
+main.content div,
+main.content article {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 4) Títulos Quarto y títulos custom: romper línea siempre */
+#title-block-header,
+.quarto-title-block,
+.quarto-title,
+.quarto-title .title {
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+#title-block-header .title,
+.quarto-title .title,
+main.content h1,
+main.content h2,
+main.content h3,
+.hero-title,
+.main-title {
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  hyphens: auto;
+  line-height: 0.98 !important;
+}
+
+/* 5) Párrafos y listas también deben cortar bien */
+main.content p,
+main.content li,
+main.content span,
+main.content div {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* 6) Bloques visuales comunes: no salirse */
+.hero-box,
+.hero-panel,
+.intro-panel,
+.cleaning-shell,
+.visual-shell,
+.index-shell,
+.card,
+.kpi-card,
+.quarto-grid-item,
+.cell,
+.cell-output,
+.cell-output-display,
+.quarto-figure,
+figure,
+table,
+.table,
+pre,
+img,
+iframe {
+  max-width: 100% !important;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* 7) Si hay tablas o bloques anchos, que no empujen el layout */
+table,
+pre,
+.cell-output-display {
+  overflow-x: auto;
+}
+
+/* 8) Protección especial cuando existe sidebar/TOC a la derecha */
+@media (min-width: 1200px) {
+
+  body.nav-sidebar.docked #quarto-document-content,
+  body.nav-sidebar.docked main.content {
+    max-width: calc(100vw - 360px) !important;
+  }
+
+  body.nav-sidebar.docked.page-layout-full #quarto-document-content,
+  body.nav-sidebar.docked.page-layout-full main.content {
+    max-width: calc(100vw - 360px) !important;
+  }
+}
+
+/* 9) En pantallas medianas o pequeñas, usar todo el ancho */
+@media (max-width: 1199px) {
+
+  body.nav-sidebar.docked #quarto-document-content,
+  body.nav-sidebar.docked main.content,
+  .page-layout-full #quarto-document-content,
+  .page-layout-article #quarto-document-content {
+    max-width: 100% !important;
+  }
+}
+
+/* 10) Títulos responsivos globales */
+#title-block-header .title,
+.quarto-title .title,
+main.content h1,
+.hero-title,
+.main-title {
+  font-size: clamp(2rem, 5.4vw, 5.8rem) !important;
+}
+
+main.content h2 {
+  font-size: clamp(1.5rem, 3vw, 2.6rem) !important;
+}
+
+main.content h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem) !important;
+}
+
+.content-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 18px;
+  padding-right: 18px;
+  box-sizing: border-box;
+}

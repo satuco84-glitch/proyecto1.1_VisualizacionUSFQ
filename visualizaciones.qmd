@@ -2,7 +2,8 @@
 title: "Visualizaciones"
 format:
   html:
-    page-layout: full
+    page-layout: article
+    toc: false
 lang: es
 jupyter: python3
 execute:
