@@ -4,7 +4,7 @@ project:
   render:
     - index.qmd
     - visualizaciones.qmd
-    - cleaning.qmd
+    - data_cleaning.qmd
 
 website:
   title: "MENÚ"
@@ -18,19 +18,15 @@ website:
         href: index.qmd
       - text: "Visualizaciones"
         href: visualizaciones.qmd
-      - text: "Limpieza de Datos"
-        href: cleaning.qmd
+      - text: "Preparacion de Datos"
+        href: data_cleaning.qmd
 
 format:
   html:
     theme: darkly
-    css: neo-dark-glass.css
     code-fold: true
     toc: true
     toc-location: left
-    smooth-scroll: true
-
-lang: es
 
 execute:
   engine: jupyter

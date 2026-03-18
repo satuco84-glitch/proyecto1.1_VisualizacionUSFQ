@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.27">
@@ -55,48 +55,46 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No se han encontrado resultados",
-    "search-matching-documents-text": "documentos encontrados",
-    "search-copy-link-title": "Copiar el enlace en la búsqueda",
-    "search-hide-matches-text": "Ocultar resultados adicionales",
-    "search-more-match-text": "resultado adicional en este documento",
-    "search-more-matches-text": "resultados adicionales en este documento",
-    "search-clear-button-title": "Borrar",
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancelar",
-    "search-submit-button-title": "Enviar",
-    "search-label": "Buscar"
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
-<link rel="stylesheet" href="neo-dark-glass.css">
 </head>
 
-<body class="nav-sidebar docked fullcontent quarto-light">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Inicio</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
@@ -106,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Buscar"></div>
+        <div id="quarto-search" class="" title="Search"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
@@ -125,8 +123,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cleaning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Limpieza de Datos</span></a>
+  <a href="./data_cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparacion de Datos</span></a>
   </div>
 </li>
     </ul>
@@ -135,165 +133,141 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="hero-title title display-7">
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="hero-title title display-7">
 ANÁLISIS DE COINCIDENCIAS
 </h1></header>
 
 
 
 
-<div id="46d32efb" class="cell" data-execution_count="1">
+<div id="f34b595d" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@300;500&display=swap');
 
     body {
-        background: transparent !important;
-        color: var(--text);
-        font-family: 'Inter', 'Segoe UI', sans-serif;
+        background-color: #050505 !important;
+        color: #e0e0e0;
+        font-family: 'JetBrains Mono', monospace;
     }
 
     .hero-section {
-        background: linear-gradient(180deg, rgba(94, 234, 212, 0.08) 0%, rgba(11, 16, 32, 0.02) 100%);
-        padding: 72px 24px;
+        background: linear-gradient(180deg, rgba(0, 255, 127, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+        padding: 60px 20px;
         text-align: center;
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        margin: 10px auto 42px auto;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(12px);
-        max-width: 1180px;
+        border-bottom: 1px solid #00FF7F;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0, 255, 127, 0.1);
     }
 
     .hero-title {
-        font-family: 'Inter', 'Segoe UI', sans-serif;
-        font-size: clamp(2.4rem, 4vw, 4.2rem);
-        color: var(--text);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 3.5rem;
+        color: #00FF7F;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 18px;
-        font-weight: 800;
+        letter-spacing: 4px;
+        text-shadow: 0 0 15px rgba(0, 255, 127, 0.6), 0 0 30px rgba(0, 255, 127, 0.3);
+        margin-bottom: 20px;
     }
 
     .hero-subtitle {
-        font-size: 1.08rem;
-        color: var(--muted);
-        opacity: 0.96;
-        max-width: 860px;
+        font-size: 1.2rem;
+        color: #00FFFF;
+        opacity: 0.9;
+        max-width: 800px;
         margin: 0 auto;
-        line-height: 1.75;
+        line-height: 1.6;
     }
 
     .section-container {
-        max-width: 1080px;
+        max-width: 1000px;
         margin: 0 auto;
-        padding: 8px 20px 20px 20px;
+        padding: 20px;
     }
 
     .glow-box {
-        background: var(--panel);
-        border: 1px solid var(--border);
-        padding: 28px;
-        margin-bottom: 28px;
-        border-radius: 22px;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(14px);
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        background: #0C0C0C;
+        border: 1px solid #333;
+        border-left: 4px solid #00FF7F;
+        padding: 25px;
+        margin-bottom: 30px;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
     }
 
     .glow-box:hover {
-        border-color: rgba(94, 234, 212, 0.38);
-        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
-        transform: translateY(-2px);
+        border-color: #00FF7F;
+        box-shadow: 0 0 20px rgba(0, 255, 127, 0.2);
+        transform: translateX(5px);
     }
 
     .section-title {
-        font-family: 'Inter', 'Segoe UI', sans-serif;
-        color: var(--text);
-        font-size: 1.35rem;
+        font-family: 'Orbitron', sans-serif;
+        color: #00FF7F;
+        font-size: 1.5rem;
         margin-top: 0;
-        margin-bottom: 16px;
+        text-transform: uppercase;
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-weight: 700;
+        gap: 15px;
     }
 
     .section-title::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--accent), var(--accent-2));
-        box-shadow: 0 0 12px rgba(94, 234, 212, 0.45);
-        flex: 0 0 auto;
+        content: ">_";
+        color: #00FFFF;
     }
 
     .nav-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-        margin: 18px auto 24px auto;
-        max-width: 1080px;
-        padding: 0 20px;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-top: 40px;
     }
 
     .nav-card {
-        background: var(--panel);
-        border: 1px solid var(--border);
+        background: #0C0C0C;
+        border: 1px solid #00FFFF;
         padding: 30px;
         text-align: center;
         text-decoration: none;
-        color: var(--text);
-        border-radius: 20px;
-        transition: all 0.28s ease;
+        color: #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         position: relative;
         overflow: hidden;
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(12px);
     }
 
     .nav-card:hover {
-        background: rgba(255, 255, 255, 0.10);
-        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
-        transform: translateY(-3px);
-        color: var(--text);
-        border-color: rgba(139, 92, 246, 0.36);
+        background: rgba(0, 255, 255, 0.05);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        transform: scale(1.02);
+        color: #00FFFF;
     }
 
     .nav-card h3 {
-        font-family: 'Inter', 'Segoe UI', sans-serif;
-        margin-bottom: 0;
-        color: var(--text);
-        font-size: 1.18rem;
-        font-weight: 700;
+        font-family: 'Orbitron', sans-serif;
+        margin-bottom: 15px;
+        color: #00FFFF;
     }
 
-    .highlight-cyan { color: var(--accent); font-weight: 700; }
-    .highlight-green { color: var(--accent-2); font-weight: 700; }
-
+    .highlight-cyan { color: #00FFFF; font-weight: bold; }
+    .highlight-green { color: #00FF7F; font-weight: bold; }
+    
     .glow-link {
-        color: var(--accent);
+        color: #00FFFF;
         text-decoration: none;
-        transition: all 0.25s ease;
+        transition: all 0.3s ease;
         word-break: break-all;
     }
-
+    
     .glow-link:hover {
-        color: #99f6e4;
-    }
-
-    @media (max-width: 760px) {
-        .nav-grid {
-            grid-template-columns: 1fr;
-        }
-        .hero-section {
-            padding: 48px 18px;
-            border-radius: 20px;
-        }
+        color: #00FF7F;
+        text-shadow: 0 0 10px rgba(0, 255, 127, 0.5);
     }
 </style>
 </div>
@@ -310,7 +284,7 @@ Visualización comparativa de cambios entre la necesidad publicada y el resultad
 Contexto del Proyecto
 </h2>
 <p>
-En el ecosistema de contratación pública, una etapa inicial corresponde a la publicación de las <span class="highlight-cyan">necesidades de contratación (NCO)</span>; posteriormente, parte de estas necesidades se vincula con un <span class="highlight-green">proceso formal</span> registrado en SERCOP. En el tránsito entre ambos momentos pueden presentarse discrepancias textuales en el objeto de compra, las cuales constituyen señales de alerta que ameritan revisión. Trazar el grado de correspondencia o modificación entre la necesidad publicada y el resultado formal representa, por tanto, un desafío analítico. Este proyecto emplea técnicas de procesamiento de lenguaje natural (NLP) para vincular registros y analizar cambios textuales a gran escala, con el fin de identificar procesos que presentan diferencias relevantes entre su necesidad inicial y su publicación final.
+En el ecosistema de contratación pública, existe una etapa inicial que son las necesidades de contratación; posteriormente, estas necesidades pasan al registro oficial de la SERCOP como objeto de compra. En el lapso entre la publicación de la <span class="highlight-cyan">necesidad de contratación (NCO)</span> y la ejecución de un <span class="highlight-green">proceso formal</span> se pueden generar discrepancias textuales del objeto de compra, lo cual puede ser un indicio de direccionamiento. Por lo tanto, poder trazar el cumplimiento o la modificación de estas necesidades ha sido un desafío de datos. Este proyecto utiliza algoritmos de procesamiento de lenguaje natural (NLP) para vincular y analizar estas bases de datos masivas para lograr identificar los procesos que sufrieron cambios hasta llegar a su publicación final.
 </p>
 </div>
 <div class="glow-box">
@@ -319,16 +293,16 @@ Objetivos y Preguntas Clave
 </h2>
 <ul>
 <li>
-<b>Tasa de conversión</b>: ¿Qué porcentaje de NCO logra vincularse con un proceso formal y cuál es el estado final de esos procesos?
+<b>Tasa de conversión</b>: ¿Qué porcentaje de NCO termina en proceso formal y cuál es su estado final?
 </li>
 <li>
-<b>Integridad de la información</b>: ¿Qué procesos presentan mayor cambio textual entre la necesidad publicada en NCO y el objeto del proceso formal asociado?
+<b>Integridad de la información</b>: ¿Cuáles procesos tuvieron mayor cambio entre lo publicado en NCO y lo adjudicado o contratado?
 </li>
 <li>
-<b>Patrones territoriales y de entidades</b>: ¿En qué entidades y provincias se concentran los casos con alto cambio textual?
+<b>Patrones territoriales y de entidades</b>: ¿En qué entidades y provincias se concentran los casos con alto cambio?
 </li>
 <li>
-<b>Patrones en tipos de contratación</b>: ¿Qué tipos de contratación concentran más casos con diferencias entre la necesidad y el resultado formal?
+<b>Patrones en tipos de contratación</b>: ¿Qué tipos de contratación presentan más diferencia entre necesidad y resultado?
 </li>
 </ul>
 </div>
@@ -337,36 +311,36 @@ Objetivos y Preguntas Clave
 Datasets Utilizados
 </h2>
 <p>
-El análisis se sustenta en dos fuentes primarias de datos y en un dataset derivado de vinculación:
+El análisis se sustenta en dos pilares de datos crudos:
 </p>
 <table style="width:100%; border-collapse: collapse; font-size: 0.9rem;">
 <tbody><tr>
-<td style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);">
-<b style="color:var(--accent);">NCO 2025</b>
+<td style="padding: 10px; border-bottom: 1px solid #333;">
+<b style="color:#00FFFF;">NCO 2025</b>
 </td>
-<td style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+<td style="padding: 10px; border-bottom: 1px solid #333;">
 <a href="https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/NCO/FrmNCOListado.cpe" target="_blank" class="glow-link">https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/NCO/FrmNCOListado.cpe</a>
 </td>
 </tr>
 <tr>
-<td style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);">
-<b style="color:var(--accent-2);">OCDS / SERCOP</b>
+<td style="padding: 10px; border-bottom: 1px solid #333;">
+<b style="color:#00FF7F;">OCDS / SERCOP</b>
 </td>
-<td style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+<td style="padding: 10px; border-bottom: 1px solid #333;">
 <a href="https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/PC/buscarProceso.cpe?sg=1" target="_blank" class="glow-link">https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/PC/buscarProceso.cpe?sg=1</a>
 </td>
 </tr>
 </tbody></table>
 <p>
-A partir de estas dos fuentes se construye un tercer dataset derivado, que contiene los procesos registrados en SERCOP con su respectiva coincidencia con NCO y el porcentaje de similitud entre el objeto del proceso y la necesidad de compra.
+De estos datasets se obtiene un tercero que es el que contiene los procesos subidos al SERCOP con su respectivo match con NCO y el porcentaje de similitud entre objeto y necesidad de compra.
 </p>
 </div>
 </div>
-<div id="3dd084c8" class="cell" data-execution_count="2">
+<div id="e127a8c2" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 
 <div class="nav-grid">
-    <a href="cleaning.html" class="nav-card">
+    <a href="data_cleaning.html" class="nav-card">
         <h3 class="anchored">Limpieza de Datos</h3>
     </a>
     <a href="visualizaciones.html" class="nav-card">
@@ -404,12 +378,12 @@ A partir de estas dos fuentes se construye un tercer dataset derivado, que conti
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copiado");
+      button.setAttribute("title", "Copied!");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copiado");
+        button.setAttribute("data-bs-title", "Copied!");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -784,5 +758,4 @@ A partir de estas dos fuentes se construye un tercer dataset derivado, que conti
 
 
 
-<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
