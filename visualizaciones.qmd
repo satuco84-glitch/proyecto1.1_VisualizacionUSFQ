@@ -271,7 +271,7 @@ grafico_nco = (
     .properties(title="NCO -> PROCESO", width=250, height=250)
 )
 
-texto_nco = grafico_nco.mark_text(dy=-10, color="#E0E0E0", fontWeight="bold").encode(
+texto_nco = grafico_nco.mark_text(dy=-10, color="#E0E0E0", fontWeight="normal").encode(
     text=alt.Text("Cantidad:Q", format=",")
 )
 
@@ -317,7 +317,7 @@ grafico_proc = (
     .properties(title="IDENTIFICACIÓN SERCOP", width=320, height=250)
 )
 
-texto_proc = grafico_proc.mark_text(dy=-10, color="#E0E0E0", fontWeight="bold").encode(
+texto_proc = grafico_proc.mark_text(dy=-10, color="#E0E0E0", fontWeight="normal").encode(
     text=alt.Text("Cantidad:Q", format=",")
 )
 
@@ -749,7 +749,7 @@ Se utiliza un **mapa de calor** porque el análisis combina dos variables categ�
 
 ```{python}
 #| label: fig-heatmap-cambio
-#| fig-cap: "Matriz de concentración: Cantidad de procesos con alto cambio (>=20%) por Entidad y Tipo."
+#| fig-cap: "Matriz de concentración: Cantidad de procesos con alto cambio (>=10%) por Entidad y Tipo."
 
 # 1. Preparar datos para el heatmap (Matriz Completa con Ceros)
 # Filtramos por alto cambio (>=20%)
@@ -1232,9 +1232,21 @@ base_tipo = alt.Chart(tipo_compra_df).encode(
 )
 
 grafico_tipo_tron = (
-    base_tipo.mark_bar(opacity=0.8, stroke="#00FF7F", strokeWidth=1, cornerRadiusEnd=3).encode(
+    base_tipo.mark_bar(opacity=0.8, strokeWidth=1, cornerRadiusEnd=3).encode(
         color=alt.Color(
             "cambio_promedio:Q", 
+            scale=alt.Scale(scheme="viridis"),
+            legend=alt.Legend(
+                title="CAMBIO PROMEDIO (%)",
+                orient="right",
+                titleColor="#00FFFF",
+                labelColor="#E0E0E0",
+                labelFont=BODY_FONT,
+                titleFont=BODY_FONT
+            )
+        ),
+        stroke=alt.Color(
+            "cambio_promedio:Q",
             scale=alt.Scale(scheme="viridis"),
             legend=None
         )
@@ -1251,6 +1263,11 @@ grafico_tipo_tron = (
     color="#00FFFF", font=BODY_FONT, fontSize=18, anchor="start"
 ).configure_axis(
     gridColor="#1a1a1a", labelColor="#E0E0E0", titleColor="#00FFFF", labelFont=BODY_FONT
+).configure_legend(
+    labelColor="#E0E0E0",
+    titleColor="#00FFFF",
+    labelFont=BODY_FONT,
+    titleFont=BODY_FONT
 )
 
 display(grafico_tipo_tron)
