@@ -1223,9 +1223,9 @@ tipo_compra_df = tipo_compra_df.sort_values("cambio_promedio", ascending=False).
 # 2. Gráfico Tron
 base_tipo = alt.Chart(tipo_compra_df).encode(
     x=alt.X("cambio_promedio:Q", title="CAMBIO TEXTUAL PROMEDIO (%)"),
-    y=alt.Y("Tipo_Procedimiento:N", sort="-x", title="TIPO DE PROCEDIMIENTO"),
+    y=alt.Y("Tipo_Procedimiento:N", sort="-x", title="TIPO DE CONTRATACIÓN"),
     tooltip=[
-        alt.Tooltip("Tipo_Procedimiento:N", title="Procedimiento"),
+        alt.Tooltip("Tipo_Procedimiento:N", title="Tipo de Contratación"),
         alt.Tooltip("cambio_promedio:Q", title="Cambio Promedio (%)", format=".2f"),
         alt.Tooltip("total_procesos:Q", title="Total Procesos")
     ]

@@ -157,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div id="957e4ef2" class="cell" data-execution_count="1">
+<div id="b0864ee2" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 
 <style>
@@ -292,7 +292,7 @@ Carga del Dataset
 <p>
 Se trabaja con el archivo consolidado <span class="highlight-cyan">resultados_matcher3_v3.csv</span>, que contiene la salida del proceso de vinculación entre procesos formales de SERCOP y necesidades de contratación NCO.
 </p>
-<div id="09740063" class="cell" data-execution_count="3">
+<div id="ccf99a73" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>Dataset cargado: resultados_matcher3_v3.csv
 Filas: 38,997
@@ -310,7 +310,7 @@ Exploración Inicial
 <p>
 Estructura general del dataset: nombres de columnas, tipos y una muestra de registros.
 </p>
-<div id="d3796c76" class="cell" data-execution_count="4">
+<div id="953a1738" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-stdout">
 <pre><code>Columnas:
 - Codigo_Proceso
@@ -358,7 +358,7 @@ dtype: object
 \nDimensiones: (38997, 20)</code></pre>
 </div>
 </div>
-<div id="4a63f416" class="cell" data-execution_count="5">
+<div id="d0f8a6d2" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 
@@ -511,7 +511,7 @@ dtype: object
 </div>
 </div>
 </div>
-<div id="eb160256" class="cell" data-execution_count="6">
+<div id="19cde1e1" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>Procesos únicos: 38997
 NCO no nulos: 38418
@@ -534,7 +534,7 @@ Manejo de Valores Faltantes
 <p>
 Los faltantes se revisan en las variables críticas de emparejamiento, fechas y montos. No se imputan valores en campos sin importanciadebido a que esto marca la ausencia de match que puede ser proc¿vocado por falta de datos después del scraping.
 </p>
-<div id="bf3b821c" class="cell" data-execution_count="7">
+<div id="b29be3d8" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>Fecha_Adjudicacion_Proceso      3125
 Fecha_Entrega_Proforma_NCO       580
@@ -548,7 +548,7 @@ Monto_Proceso                      4
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="288784dd" class="cell" data-execution_count="8">
+<div id="74e93a35" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-stdout">
 <pre><code>Codigo_NCO                     579
 Fecha_Publicacion_Proceso        0
@@ -574,7 +574,7 @@ Transformaciones y Variables Analíticas
 <p>
 Se crean variables auxiliares para facilitar el análisis descriptivo y visual. Las columnas originales se preservan y las transformaciones se hacen en una copia de trabajo.
 </p>
-<div id="962adb21" class="cell" data-execution_count="9">
+<div id="9debfe64" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-stdout">
 <pre><code>   Monto_Proceso  Porcentaje_Similaridad  tiene_match  match_confiable  \
 0      333548.98                   88.30         True             True   
@@ -598,7 +598,7 @@ Se crean variables auxiliares para facilitar el análisis descriptivo y visual. 
 4                     237.0  </code></pre>
 </div>
 </div>
-<div id="3c4458d1" class="cell" data-execution_count="10">
+<div id="b2b40430" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>Duplicados Codigo_Proceso: 0
 Duplicados Codigo_NCO en matches: 0</code></pre>
@@ -618,7 +618,7 @@ Filtrado y Selección de Datos
 <p>
 Se distinguen dos universos analíticos: cobertura total del sistema y subconjunto útil para analizar el cambio textual entre la necesidad y el proceso.
 </p>
-<div id="c15ae523" class="cell" data-execution_count="11">
+<div id="6db4d83b" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-stdout">
 <pre><code>Total procesos 2025: 38,997
 Procesos con match: 38,418
@@ -631,27 +631,27 @@ Match Potencial     1695
 Name: count, dtype: int64</code></pre>
 </div>
 </div>
-<div id="fc9cbb93" class="cell" data-execution_count="12">
+<div id="564672a0" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display" data-execution_count="12">
 
 <style>
-  #altair-viz-7bdcd41011c54323ad15c9b5ed604758.vega-embed {
+  #altair-viz-820b0a8c84d84bc1a4cfc31c595b0064.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-7bdcd41011c54323ad15c9b5ed604758.vega-embed details,
-  #altair-viz-7bdcd41011c54323ad15c9b5ed604758.vega-embed details summary {
+  #altair-viz-820b0a8c84d84bc1a4cfc31c595b0064.vega-embed details,
+  #altair-viz-820b0a8c84d84bc1a4cfc31c595b0064.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-7bdcd41011c54323ad15c9b5ed604758"></div>
+<div id="altair-viz-820b0a8c84d84bc1a4cfc31c595b0064"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-7bdcd41011c54323ad15c9b5ed604758") {
-      outputDiv = document.getElementById("altair-viz-7bdcd41011c54323ad15c9b5ed604758");
+    if (outputDiv.id !== "altair-viz-820b0a8c84d84bc1a4cfc31c595b0064") {
+      outputDiv = document.getElementById("altair-viz-820b0a8c84d84bc1a4cfc31c595b0064");
     }
 
     const paths = {
@@ -717,7 +717,7 @@ Exploración de Texto
 <p>
 Como exploración complementaria, se pueden revisar los términos más frecuentes en las descripciones de necesidad. Esto ayuda a identificar el vocabulario dominante del corpus antes de construir visualizaciones más explicativas.
 </p>
-<div id="8b9a890d" class="cell" data-execution_count="13">
+<div id="3be39f91" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-stdout">
 <pre><code>          palabra  frecuencia
 0     adquisicion       18293
@@ -737,27 +737,27 @@ Como exploración complementaria, se pueden revisar los términos más frecuente
 14        general        2034</code></pre>
 </div>
 </div>
-<div id="133a4b6b" class="cell" data-execution_count="14">
+<div id="121287b7" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display" data-execution_count="14">
 
 <style>
-  #altair-viz-96d628d080d641bdaf31b44d5f850ef6.vega-embed {
+  #altair-viz-760b3223f51e445abece61b72e2453e3.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-96d628d080d641bdaf31b44d5f850ef6.vega-embed details,
-  #altair-viz-96d628d080d641bdaf31b44d5f850ef6.vega-embed details summary {
+  #altair-viz-760b3223f51e445abece61b72e2453e3.vega-embed details,
+  #altair-viz-760b3223f51e445abece61b72e2453e3.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-96d628d080d641bdaf31b44d5f850ef6"></div>
+<div id="altair-viz-760b3223f51e445abece61b72e2453e3"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-96d628d080d641bdaf31b44d5f850ef6") {
-      outputDiv = document.getElementById("altair-viz-96d628d080d641bdaf31b44d5f850ef6");
+    if (outputDiv.id !== "altair-viz-760b3223f51e445abece61b72e2453e3") {
+      outputDiv = document.getElementById("altair-viz-760b3223f51e445abece61b72e2453e3");
     }
 
     const paths = {
@@ -809,7 +809,7 @@ Como exploración complementaria, se pueden revisar los términos más frecuente
 </script>
 </div>
 </div>
-<div id="420290e2" class="cell page-columns page-full" data-execution_count="15">
+<div id="b553d263" class="cell page-columns page-full" data-execution_count="15">
 <div class="cell-output cell-output-display page-columns page-full">
 <div class="page-columns page-full">
 <figure class="figure page-columns page-full">
